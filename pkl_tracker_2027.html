@@ -1,0 +1,3805 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PKL Tracker — Januari–Februari 2027</title>
+<style>
+  :root {
+    --bg: #F4F6F9;
+    --surface: #FFFFFF;
+    --surface-alt: #F8FAFC;
+    --border: #E2E8F0;
+    --border-strong: #CBD5E1;
+    --text: #0F172A;
+    --text-muted: #475569;
+    --text-soft: #64748B;
+    --navy: #0F2A4A;
+    --navy-light: #1E3A5F;
+    --teal: #0D9488;
+    --teal-hover: #0F766E;
+    --teal-soft: #CCFBF1;
+    --teal-text: #115E59;
+    --cyan: #0284C7;
+    --cyan-soft: #E0F2FE;
+    --cyan-text: #075985;
+    --amber: #D97706;
+    --amber-soft: #FEF3C7;
+    --amber-text: #92400E;
+    --rose: #E11D48;
+    --rose-soft: #FFE4E6;
+    --rose-text: #9F1239;
+    --slate-soft: #F1F5F9;
+    --slate-text: #334155;
+    --emerald: #059669;
+    --emerald-soft: #D1FAE5;
+    --emerald-text: #065F46;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+    --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+    --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.16);
+    --radius: 12px;
+    --radius-sm: 8px;
+    --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  html.dark {
+    --bg: #0F172A;
+    --surface: #1E293B;
+    --surface-alt: #0F172A;
+    --border: #334155;
+    --border-strong: #475569;
+    --text: #F1F5F9;
+    --text-muted: #CBD5E1;
+    --text-soft: #94A3B8;
+    --navy: #1E3A5F;
+    --navy-light: #2B4C7E;
+    --teal-soft: rgba(13, 148, 136, 0.2);
+    --teal-text: #5EEAD4;
+    --cyan-soft: rgba(2, 132, 199, 0.2);
+    --cyan-text: #7DD3FC;
+    --amber-soft: rgba(217, 119, 6, 0.2);
+    --amber-text: #FCD34D;
+    --rose-soft: rgba(225, 29, 72, 0.2);
+    --rose-text: #FDA4AF;
+    --slate-soft: #334155;
+    --slate-text: #E2E8F0;
+    --emerald-soft: rgba(5, 150, 105, 0.2);
+    --emerald-text: #6EE7B7;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Header */
+  .app-header {
+    background: var(--navy);
+    color: #FFFFFF;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    box-shadow: var(--shadow-md);
+  }
+
+  .header-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .brand-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #0D9488, #0284C7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #fff;
+  }
+
+  .brand-text h1 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .brand-sub {
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.78);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .save-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(255, 255, 255, 0.12);
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    color: #A7F3D0;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .icon-btn {
+    background: rgba(255, 255, 255, 0.1);
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: var(--radius-sm);
+    padding: 7px 10px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.15s ease, transform 0.1s ease;
+    min-height: 36px;
+    font-family: inherit;
+  }
+
+  .icon-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  .icon-btn:active {
+    transform: translateY(1px);
+  }
+
+  .icon-btn.danger:hover {
+    background: rgba(225, 29, 72, 0.4);
+  }
+
+  .btn-label {
+    display: inline;
+  }
+
+  /* Desktop Navigation */
+  .desktop-nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 64px;
+    z-index: 30;
+  }
+
+  .nav-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 16px;
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+  }
+
+  .nav-tab {
+    background: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+    color: var(--text-muted);
+    padding: 13px 16px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    transition: color 0.15s, border-color 0.15s, background 0.15s;
+    font-family: inherit;
+  }
+
+  .nav-tab:hover {
+    color: var(--text);
+    background: var(--slate-soft);
+  }
+
+  .nav-tab.active {
+    color: var(--teal);
+    border-bottom-color: var(--teal);
+  }
+
+  /* Mobile Bottom Navigation */
+  .mobile-nav {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    z-index: 45;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.08);
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+
+  .mobile-nav-inner {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    height: 60px;
+  }
+
+  .mobile-tab {
+    background: none;
+    border: none;
+    color: var(--text-soft);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    font-size: 0.68rem;
+    font-weight: 600;
+    cursor: pointer;
+    min-height: 44px;
+    padding: 4px 2px;
+    font-family: inherit;
+  }
+
+  .mobile-tab.active {
+    color: var(--teal);
+  }
+
+  /* Main Container */
+  .main-container {
+    max-width: 1280px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 16px 40px;
+    flex: 1;
+  }
+
+  .tab-panel {
+    display: none;
+    animation: fadeIn 0.2s ease;
+  }
+
+  .tab-panel.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Common UI Elements */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+
+  .card-title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card-subtitle {
+    margin: 2px 0 0;
+    font-size: 0.82rem;
+    color: var(--text-soft);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.1s;
+    font-family: inherit;
+    min-height: 38px;
+    white-space: nowrap;
+  }
+
+  .btn:active {
+    transform: translateY(1px);
+  }
+
+  .btn-primary {
+    background: var(--teal);
+    color: #FFFFFF;
+  }
+
+  .btn-primary:hover {
+    background: var(--teal-hover);
+  }
+
+  .btn-navy {
+    background: var(--navy);
+    color: #FFFFFF;
+  }
+
+  .btn-navy:hover {
+    background: var(--navy-light);
+  }
+
+  .btn-cyan {
+    background: var(--cyan);
+    color: #FFFFFF;
+  }
+
+  .btn-cyan:hover {
+    filter: brightness(0.92);
+  }
+
+  .btn-outline {
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--border-strong);
+  }
+
+  .btn-outline:hover {
+    background: var(--slate-soft);
+  }
+
+  .btn-danger {
+    background: var(--rose);
+    color: #FFFFFF;
+  }
+
+  .btn-danger:hover {
+    filter: brightness(0.92);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--text-muted);
+    padding: 6px 8px;
+    min-height: 32px;
+  }
+
+  .btn-ghost:hover {
+    background: var(--slate-soft);
+    color: var(--text);
+  }
+
+  .btn-sm {
+    padding: 5px 10px;
+    font-size: 0.78rem;
+    min-height: 32px;
+  }
+
+  /* Forms */
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .form-group.full {
+    grid-column: 1 / -1;
+  }
+
+  label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  input[type="text"],
+  input[type="date"],
+  input[type="time"],
+  input[type="number"],
+  input[type="search"],
+  select,
+  textarea {
+    width: 100%;
+    padding: 8px 11px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.87rem;
+    font-family: inherit;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    min-height: 38px;
+  }
+
+  textarea {
+    min-height: 76px;
+    resize: vertical;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
+  }
+
+  /* Badges */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.73rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .badge-slate { background: var(--slate-soft); color: var(--slate-text); }
+  .badge-teal { background: var(--teal-soft); color: var(--teal-text); }
+  .badge-cyan { background: var(--cyan-soft); color: var(--cyan-text); }
+  .badge-amber { background: var(--amber-soft); color: var(--amber-text); }
+  .badge-rose { background: var(--rose-soft); color: var(--rose-text); }
+  .badge-emerald { background: var(--emerald-soft); color: var(--emerald-text); }
+
+  /* Progress Bar */
+  .progress-track {
+    width: 100%;
+    height: 8px;
+    background: var(--slate-soft);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--teal), var(--cyan));
+    transition: width 0.3s ease;
+  }
+
+  .progress-fill.amber {
+    background: linear-gradient(90deg, #F59E0B, #D97706);
+  }
+
+  .progress-fill.emerald {
+    background: linear-gradient(90deg, #10B981, #059669);
+  }
+
+  /* Dashboard Banner */
+  .hero-banner {
+    background: linear-gradient(135deg, #0F2A4A 0%, #0D4B6E 55%, #0D9488 100%);
+    color: #FFFFFF;
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow-md);
+  }
+
+  .hero-info h2 {
+    margin: 0 0 6px;
+    font-size: 1.35rem;
+    font-weight: 800;
+  }
+
+  .hero-info p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.88);
+  }
+
+  .hero-countdown {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: var(--radius);
+    padding: 14px 20px;
+    text-align: center;
+    min-width: 170px;
+  }
+
+  .countdown-num {
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1.1;
+  }
+
+  .countdown-label {
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.88);
+    margin-top: 3px;
+  }
+
+  /* KPI Grid */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .kpi-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .kpi-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-soft);
+  }
+
+  .kpi-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .kpi-value {
+    font-size: 1.65rem;
+    font-weight: 800;
+    line-height: 1.15;
+    color: var(--text);
+  }
+
+  .kpi-meta {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  /* Two Column Layouts */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+
+  .deliverables-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .deliverable-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .deliverable-box h4 {
+    margin: 0 0 4px;
+    font-size: 0.92rem;
+    color: var(--text);
+  }
+
+  .deliverable-box p {
+    margin: 0;
+    font-size: 0.78rem;
+    color: var(--text-soft);
+  }
+
+  /* Toolbar / Filter Bar */
+  .toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+
+  .filters-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    flex: 1;
+  }
+
+  .filters-row > * {
+    flex: 1 1 140px;
+    max-width: 240px;
+  }
+
+  /* Tables & Mobile Cards */
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+    background: var(--surface);
+  }
+
+  thead th {
+    background: var(--surface-alt);
+    color: var(--text-muted);
+    font-weight: 700;
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  tbody td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  tbody tr:hover {
+    background: var(--surface-alt);
+  }
+
+  .mobile-cards {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .item-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* Checklist */
+  .checklist-categories {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .cat-stat {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+  }
+
+  .cat-stat-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.84rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .checklist-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    transition: border-color 0.15s;
+  }
+
+  .check-item.done {
+    background: var(--surface-alt);
+    opacity: 0.82;
+  }
+
+  .check-item input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    min-height: 20px;
+    margin-top: 2px;
+    accent-color: var(--teal);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .check-body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .check-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .check-item.done .check-title {
+    text-decoration: line-through;
+    color: var(--text-soft);
+  }
+
+  .check-note {
+    font-size: 0.8rem;
+    color: var(--text-soft);
+    margin-top: 2px;
+  }
+
+  .check-actions {
+    display: flex;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  /* File Name Generator Panel */
+  .gen-panel {
+    background: var(--surface-alt);
+    border: 1px dashed var(--teal);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+
+  .gen-output {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+
+  .mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.84rem;
+    word-break: break-all;
+  }
+
+  /* Roadmap Pills */
+  .week-pills {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 16px;
+  }
+
+  .week-pill {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    cursor: pointer;
+    white-space: nowrap;
+    min-height: 38px;
+    transition: all 0.15s;
+    font-family: inherit;
+  }
+
+  .week-pill:hover {
+    border-color: var(--teal);
+    color: var(--teal);
+  }
+
+  .week-pill.active {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: #FFFFFF;
+  }
+
+  .day-tabs {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .day-tab {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 8px;
+    text-align: center;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--text-muted);
+    transition: all 0.15s;
+  }
+
+  .day-tab strong {
+    display: block;
+    font-size: 0.86rem;
+    color: var(--text);
+  }
+
+  .day-tab span {
+    font-size: 0.74rem;
+  }
+
+  .day-tab.active {
+    background: var(--cyan-soft);
+    border-color: var(--cyan);
+    color: var(--cyan-text);
+  }
+
+  .day-tab.active strong {
+    color: var(--cyan-text);
+  }
+
+  .slot-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .slot-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+  }
+
+  .slot-item.done {
+    background: var(--surface-alt);
+    opacity: 0.78;
+  }
+
+  .slot-time {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--cyan-text);
+    background: var(--cyan-soft);
+    padding: 4px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Compact Lists */
+  .compact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .compact-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 0.84rem;
+  }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.6);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 16px;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal {
+    background: var(--surface);
+    color: var(--text);
+    border-radius: var(--radius);
+    width: 100%;
+    max-width: 620px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    animation: fadeIn 0.16s ease;
+  }
+
+  .modal.modal-lg {
+    max-width: 820px;
+  }
+
+  .modal.modal-sm {
+    max-width: 440px;
+  }
+
+  .modal-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .modal-header h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+
+  .modal-body {
+    padding: 18px 20px;
+    overflow-y: auto;
+    flex: 1;
+  }
+
+  .modal-footer {
+    padding: 14px 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    flex-wrap: wrap;
+    background: var(--surface-alt);
+  }
+
+  /* Toast */
+  .toast-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none;
+  }
+
+  .toast {
+    background: var(--navy);
+    color: #FFFFFF;
+    padding: 10px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    font-weight: 500;
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    animation: fadeIn 0.2s ease;
+    pointer-events: auto;
+    border-left: 4px solid var(--teal);
+  }
+
+  .toast.error {
+    border-left-color: var(--rose);
+  }
+
+  .toast.warning {
+    border-left-color: var(--amber);
+  }
+
+  /* Report Preview Box */
+  .report-preview {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 18px;
+    font-size: 0.86rem;
+    line-height: 1.55;
+  }
+
+  .report-preview h4 {
+    margin: 14px 0 6px;
+    font-size: 0.94rem;
+    color: var(--navy);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 4px;
+  }
+
+  html.dark .report-preview h4 {
+    color: var(--cyan-text);
+  }
+
+  /* Charts */
+  .donut-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .legend-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 170px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 0.84rem;
+  }
+
+  .legend-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 3px;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 28px 16px;
+    color: var(--text-soft);
+    font-size: 0.88rem;
+  }
+
+  .status-select {
+    min-height: 30px !important;
+    padding: 3px 8px !important;
+    font-size: 0.78rem !important;
+    font-weight: 600;
+    width: auto !important;
+  }
+
+  /* Revision Timeline */
+  .rev-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .rev-item {
+    border-left: 3px solid var(--teal);
+    background: var(--surface-alt);
+    padding: 10px 14px;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    border-top: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* Responsive Breakpoints */
+  @media (max-width: 1024px) {
+    .kpi-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .deliverables-bar {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .desktop-nav {
+      display: none;
+    }
+    .mobile-nav {
+      display: block;
+    }
+    .main-container {
+      padding: 14px 12px 84px;
+    }
+    .btn-label {
+      display: none;
+    }
+    .grid-2, .checklist-categories, .form-grid {
+      grid-template-columns: 1fr;
+    }
+    .kpi-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .kpi-value {
+      font-size: 1.35rem;
+    }
+    .table-wrap {
+      display: none;
+    }
+    .mobile-cards {
+      display: flex;
+    }
+    .toast-container {
+      bottom: 72px;
+      right: 12px;
+      left: 12px;
+    }
+    .day-tabs {
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+    }
+    .day-tab {
+      padding: 8px 2px;
+    }
+    .day-tab strong {
+      font-size: 0.75rem;
+    }
+    .day-tab span {
+      font-size: 0.65rem;
+    }
+    .filters-row > * {
+      max-width: none;
+      flex: 1 1 46%;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .kpi-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Print Styles */
+  @media print {
+    body {
+      background: #FFFFFF !important;
+      color: #000000 !important;
+    }
+    .app-header,
+    .desktop-nav,
+    .mobile-nav,
+    .toast-container,
+    .no-print,
+    .btn,
+    .icon-btn,
+    .toolbar,
+    .gen-panel,
+    .week-pills,
+    .day-tabs,
+    .modal-footer,
+    .modal-header .icon-close {
+      display: none !important;
+    }
+    body.printing-modal .main-container {
+      display: none !important;
+    }
+    body.printing-modal .modal-backdrop.open {
+      position: static !important;
+      background: none !important;
+      padding: 0 !important;
+      display: block !important;
+    }
+    body.printing-modal .modal {
+      box-shadow: none !important;
+      max-width: 100% !important;
+      max-height: none !important;
+      border: none !important;
+    }
+    body.printing-modal .modal-body {
+      padding: 0 !important;
+      overflow: visible !important;
+    }
+    .main-container {
+      padding: 0 !important;
+      max-width: 100% !important;
+    }
+    .card {
+      box-shadow: none !important;
+      border: 1px solid #CBD5E1 !important;
+      break-inside: avoid;
+    }
+    .table-wrap {
+      display: block !important;
+      border: 1px solid #94A3B8 !important;
+    }
+    .mobile-cards {
+      display: none !important;
+    }
+    table {
+      font-size: 9.5pt !important;
+    }
+    .print-header {
+      display: block !important;
+      margin-bottom: 14px;
+      border-bottom: 2px solid #0F2A4A;
+      padding-bottom: 8px;
+    }
+  }
+
+  .print-header {
+    display: none;
+  }
+</style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+            <path d="m9 16 2 2 4-4"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>PKL Tracker — Januari–Februari 2027</h1>
+          <div class="brand-sub">
+            <span id="headerInstansi">PT Jasa Raharja</span>
+            <span class="save-pill" id="saveIndicator" title="Data tersimpan otomatis di localStorage browser">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              Tersimpan otomatis --:--
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="btnThemeToggle" title="Ganti Mode Terang/Gelap" aria-label="Ganti Mode Terang/Gelap">
+          <span id="themeIcon"></span>
+          <span class="btn-label" id="themeLabel">Gelap</span>
+        </button>
+        <button class="icon-btn" id="btnOpenProfile" title="Pengaturan Profil PKL">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          <span class="btn-label">Profil</span>
+        </button>
+        <button class="icon-btn" id="btnExportJson" title="Export Backup JSON">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <span class="btn-label">Export JSON</span>
+        </button>
+        <button class="icon-btn" id="btnImportJson" title="Import Backup JSON">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+          <span class="btn-label">Import JSON</span>
+        </button>
+        <input type="file" id="importFileInput" accept=".json,application/json" style="display:none">
+        <button class="icon-btn danger" id="btnResetData" title="Reset / Muat Ulang Data Contoh">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+          <span class="btn-label">Reset</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Desktop Navigation -->
+  <nav class="desktop-nav" aria-label="Navigasi Utama">
+    <div class="nav-inner">
+      <button class="nav-tab active" data-tab="dashboard">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+        Dashboard
+      </button>
+      <button class="nav-tab" data-tab="checklist">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+        Pra-PKL Checklist
+      </button>
+      <button class="nav-tab" data-tab="tasks">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+        Work Tracker
+      </button>
+      <button class="nav-tab" data-tab="logbook">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+        Logbook Harian
+      </button>
+      <button class="nav-tab" data-tab="roadmap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg>
+        Roadmap 8 Minggu
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-container">
+    <div class="print-header" id="printHeader"></div>
+
+    <!-- TAB 1: DASHBOARD -->
+    <section id="tab-dashboard" class="tab-panel active">
+      <div class="hero-banner">
+        <div class="hero-info">
+          <h2 id="heroGreeting">Halo, Valenjuan Ignatius Wagiman!</h2>
+          <p id="heroMeta">241011030019 • Matematika, FMIPA — Universitas Sam Ratulangi (UNSRAT) • PT Jasa Raharja</p>
+          <p style="margin-top:6px;font-size:0.82rem;opacity:0.85;" id="heroPeriod">Periode PKL: 4 Januari 2027 – 26 Februari 2027 (8 Minggu / 40 Hari Kerja)</p>
+        </div>
+        <div class="hero-countdown">
+          <div class="countdown-num" id="countdownValue">--</div>
+          <div class="countdown-label" id="countdownLabel">Menuju 4 Jan 2027</div>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Checklist Pra-PKL</span>
+            <span class="kpi-icon" style="background:var(--teal-soft);color:var(--teal-text);">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+            </span>
+          </div>
+          <div class="kpi-value" id="kpiChecklistVal">0/0</div>
+          <div class="progress-track"><div class="progress-fill" id="kpiChecklistBar" style="width:0%"></div></div>
+          <div class="kpi-meta" id="kpiChecklistMeta">0% selesai</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Status Work Tracker</span>
+            <span class="kpi-icon" style="background:var(--cyan-soft);color:var(--cyan-text);">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+            </span>
+          </div>
+          <div class="kpi-value" id="kpiTasksTotal">0 Tugas</div>
+          <div class="kpi-meta" id="kpiTasksMeta"></div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Logbook Harian</span>
+            <span class="kpi-icon" style="background:var(--emerald-soft);color:var(--emerald-text);">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            </span>
+          </div>
+          <div class="kpi-value" id="kpiLogbookHours">0 Jam</div>
+          <div class="kpi-meta" id="kpiLogbookMeta">0 entri / 0 hari terisi</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Roadmap 8 Minggu</span>
+            <span class="kpi-icon" style="background:var(--amber-soft);color:var(--amber-text);">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon></svg>
+            </span>
+          </div>
+          <div class="kpi-value" id="kpiRoadmapVal">0/0</div>
+          <div class="progress-track"><div class="progress-fill amber" id="kpiRoadmapBar" style="width:0%"></div></div>
+          <div class="kpi-meta" id="kpiRoadmapMeta">Blok waktu selesai</div>
+        </div>
+      </div>
+
+      <!-- Charts -->
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Distribusi Status Work Tracker</h3>
+              <p class="card-subtitle">Proporsi tugas berdasarkan status pengerjaan</p>
+            </div>
+          </div>
+          <div id="chartStatusDonut" class="donut-wrap"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Jam Kerja & Entri Logbook per Minggu</h3>
+              <p class="card-subtitle">Akumulasi jam aktivitas harian (M1–M8)</p>
+            </div>
+          </div>
+          <div id="chartWeeklyBar" style="width:100%;overflow-x:auto;"></div>
+        </div>
+      </div>
+
+      <!-- Deliverables Cepat -->
+      <div class="card" style="margin-bottom:18px;">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Deliverables Cepat</h3>
+            <p class="card-subtitle">Unduh laporan, salin ringkasan untuk pembimbing, atau cetak ke PDF</p>
+          </div>
+        </div>
+        <div class="deliverables-bar" style="margin-bottom:0;">
+          <div class="deliverable-box">
+            <div>
+              <h4>Export CSV Logbook Mingguan</h4>
+              <p>Format UTF-8 dengan BOM agar rapi saat dibuka di Microsoft Excel Windows.</p>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <select id="dashLogbookWeekSelect" aria-label="Pilih Minggu Logbook" style="flex:1;">
+                <option value="ALL">Semua Minggu (M1–M8)</option>
+                <option value="M1">Minggu 1 (4–8 Jan)</option>
+                <option value="M2">Minggu 2 (11–15 Jan)</option>
+                <option value="M3">Minggu 3 (18–22 Jan)</option>
+                <option value="M4">Minggu 4 (25–29 Jan)</option>
+                <option value="M5">Minggu 5 (1–5 Feb)</option>
+                <option value="M6">Minggu 6 (8–12 Feb)</option>
+                <option value="M7">Minggu 7 (15–19 Feb)</option>
+                <option value="M8">Minggu 8 (22–26 Feb)</option>
+              </select>
+              <button class="btn btn-primary btn-sm" id="btnDashExportLogbook">Unduh CSV</button>
+            </div>
+          </div>
+
+          <div class="deliverable-box">
+            <div>
+              <h4>Ringkasan Tugas Pembimbing</h4>
+              <p>Pratinjau terformat rapi untuk dikirim via WhatsApp/email atau dicetak.</p>
+            </div>
+            <div>
+              <button class="btn btn-cyan btn-sm" id="btnOpenSupervisorModal" style="width:100%;">Buka Pratinjau Ringkasan</button>
+            </div>
+          </div>
+
+          <div class="deliverable-box">
+            <div>
+              <h4>Rekap Laporan Akhir PKL</h4>
+              <p>Identitas, rekap jam mingguan, hasil tugas, revisi akhir & siap cetak PDF.</p>
+            </div>
+            <div>
+              <button class="btn btn-navy btn-sm" id="btnOpenFinalReportModal" style="width:100%;">Buka Rekap Laporan Akhir</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact Lists -->
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Tugas Prioritas Tinggi / Mendekati Tenggat</h3>
+            <button class="btn btn-outline btn-sm" onclick="switchTab('tasks')">Lihat Semua</button>
+          </div>
+          <div id="dashPriorityTasks" class="compact-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Checklist Pra-PKL Belum Selesai</h3>
+            <button class="btn btn-outline btn-sm" onclick="switchTab('checklist')">Lihat Semua</button>
+          </div>
+          <div id="dashPendingChecklist" class="compact-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: PRA-PKL CHECKLIST -->
+    <section id="tab-checklist" class="tab-panel">
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Progres Kesiapan Pra-PKL</h3>
+            <p class="card-subtitle">4 kategori wajib sebelum mulai PKL pada 4 Januari 2027</p>
+          </div>
+          <span class="badge badge-teal" id="checklistTotalBadge">0/0 (0%)</span>
+        </div>
+        <div class="progress-track" style="height:10px;margin-bottom:14px;">
+          <div class="progress-fill" id="checklistTotalBar" style="width:0%"></div>
+        </div>
+        <div class="checklist-categories" id="checklistCatStats"></div>
+      </div>
+
+      <div class="card">
+        <div class="toolbar">
+          <div class="filters-row">
+            <input type="search" id="checkSearch" placeholder="Cari item checklist...">
+            <select id="checkFilterCat">
+              <option value="ALL">Semua Kategori</option>
+              <option value="Administrasi">Administrasi</option>
+              <option value="Kesiapan Teknis">Kesiapan Teknis</option>
+              <option value="Pengenalan Instansi">Pengenalan Instansi</option>
+              <option value="Penampilan & Etika">Penampilan & Etika</option>
+            </select>
+            <select id="checkFilterStatus">
+              <option value="ALL">Semua Status</option>
+              <option value="PENDING">Belum Selesai</option>
+              <option value="DONE">Selesai</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" id="btnAddChecklist">+ Tambah Item</button>
+        </div>
+        <div id="checklistList" class="checklist-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: WORK TRACKER -->
+    <section id="tab-tasks" class="tab-panel">
+      <!-- Integrated File Name Generator -->
+      <div class="gen-panel">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap;">
+          <div>
+            <h3 style="margin:0;font-size:0.96rem;color:var(--text);">Generator Nama File Standar</h3>
+            <span style="font-size:0.78rem;color:var(--text-soft);">Format ketat: <code class="mono">YYYYMMDD_nama-tugas_v[version][ext]</code> (lowercase, tanda hubung)</span>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:150px 1fr 90px 110px;gap:8px;" class="gen-inputs">
+          <input type="text" id="genDate" placeholder="YYYYMMDD" maxlength="8" title="Tanggal format YYYYMMDD">
+          <input type="text" id="genName" placeholder="Contoh: Analisis Data Klaim Bulanan">
+          <input type="number" id="genVersion" min="1" value="1" title="Nomor versi">
+          <select id="genExt" title="Ekstensi file opsional">
+            <option value="">(Tanpa ext)</option>
+            <option value=".xlsx">.xlsx</option>
+            <option value=".docx">.docx</option>
+            <option value=".pdf">.pdf</option>
+            <option value=".pptx">.pptx</option>
+            <option value=".csv">.csv</option>
+            <option value=".R">.R</option>
+            <option value=".ipynb">.ipynb</option>
+            <option value=".py">.py</option>
+            <option value=".sql">.sql</option>
+            <option value=".zip">.zip</option>
+          </select>
+        </div>
+        <div class="gen-output">
+          <code class="mono" id="genPreview" style="font-weight:700;color:var(--teal-text);">20270104_nama-tugas_v1.xlsx</code>
+          <button class="btn btn-primary btn-sm" id="btnCopyGen">Salin Nama File</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="toolbar">
+          <div class="filters-row">
+            <input type="search" id="taskSearch" placeholder="Cari tugas / ID / PIC...">
+            <select id="taskFilterStatus">
+              <option value="ALL">Semua Status</option>
+              <option value="Belum Mulai">Belum Mulai</option>
+              <option value="Berjalan">Berjalan</option>
+              <option value="Revisi">Revisi</option>
+              <option value="Selesai">Selesai</option>
+            </select>
+            <select id="taskFilterPriority">
+              <option value="ALL">Semua Prioritas</option>
+              <option value="Tinggi">Tinggi</option>
+              <option value="Sedang">Sedang</option>
+              <option value="Rendah">Rendah</option>
+            </select>
+            <select id="taskFilterWeek">
+              <option value="ALL">Semua Minggu</option>
+              <option value="M1">M1</option><option value="M2">M2</option>
+              <option value="M3">M3</option><option value="M4">M4</option>
+              <option value="M5">M5</option><option value="M6">M6</option>
+              <option value="M7">M7</option><option value="M8">M8</option>
+            </select>
+            <select id="taskFilterCat">
+              <option value="ALL">Semua Kategori</option>
+              <option value="Analisis Data">Analisis Data</option>
+              <option value="Pemodelan & Kuantitatif">Pemodelan & Kuantitatif</option>
+              <option value="Administrasi & Operasional">Administrasi & Operasional</option>
+              <option value="Pelaporan & Presentasi">Pelaporan & Presentasi</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" id="btnTasksOpenSummary">Ringkasan Pembimbing</button>
+            <button class="btn btn-outline btn-sm" id="btnExportTasksCsv">Export CSV</button>
+            <button class="btn btn-primary" id="btnAddTask">+ Tambah Tugas</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Tugas & File Aktif</th>
+                <th>Kategori / Minggu</th>
+                <th>Tenggat</th>
+                <th>Prioritas</th>
+                <th>Status</th>
+                <th>Revisi</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tasksTableBody"></tbody>
+          </table>
+        </div>
+        <div class="mobile-cards" id="tasksMobileCards"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: LOGBOOK HARIAN -->
+    <section id="tab-logbook" class="tab-panel">
+      <div class="card">
+        <div class="toolbar">
+          <div class="filters-row">
+            <select id="logFilterWeek" style="max-width:220px;">
+              <option value="ALL">Semua Minggu (M1–M8)</option>
+              <option value="M1">M1 (4–8 Jan 2027)</option>
+              <option value="M2">M2 (11–15 Jan 2027)</option>
+              <option value="M3">M3 (18–22 Jan 2027)</option>
+              <option value="M4">M4 (25–29 Jan 2027)</option>
+              <option value="M5">M5 (1–5 Feb 2027)</option>
+              <option value="M6">M6 (8–12 Feb 2027)</option>
+              <option value="M7">M7 (15–19 Feb 2027)</option>
+              <option value="M8">M8 (22–26 Feb 2027)</option>
+            </select>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:0.84rem;">
+              <span class="badge badge-teal" id="logSummaryDays">0 Hari</span>
+              <span class="badge badge-cyan" id="logSummaryHours">0 Jam</span>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" id="btnPrintLogbook">Cetak Logbook</button>
+            <button class="btn btn-outline btn-sm" id="btnExportLogWeekCsv">Export CSV Mingguan</button>
+            <button class="btn btn-outline btn-sm" id="btnExportLogAllCsv">Export Semua CSV</button>
+            <button class="btn btn-primary" id="btnAddLog">+ Tambah Entri</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tanggal / Hari</th>
+                <th>Waktu & Durasi</th>
+                <th>Jenis</th>
+                <th>Deskripsi Aktivitas & Hasil</th>
+                <th>Tugas Terkait</th>
+                <th>Paraf</th>
+                <th class="no-print">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="logTableBody"></tbody>
+          </table>
+        </div>
+        <div class="mobile-cards" id="logMobileCards"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: ROADMAP 8 MINGGU -->
+    <section id="tab-roadmap" class="tab-panel">
+      <div class="week-pills" id="roadmapWeekPills"></div>
+
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title" id="roadmapWeekTitle">Minggu 1</h3>
+            <p class="card-subtitle" id="roadmapWeekDates">4–8 Jan 2027</p>
+          </div>
+          <span class="badge badge-teal" id="roadmapWeekProgress">0/0 Blok Selesai</span>
+        </div>
+        <div class="form-group">
+          <label for="roadmapTargetInput">Target Utama Minggu Ini (tersimpan otomatis)</label>
+          <input type="text" id="roadmapTargetInput" placeholder="Tuliskan fokus utama minggu ini...">
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="day-tabs" id="roadmapDayTabs"></div>
+
+        <div class="toolbar">
+          <div>
+            <strong id="roadmapDayHeading" style="font-size:0.95rem;">Senin, 4 Januari 2027</strong>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" id="btnApplyTemplateWeek">Terapkan Template Hari Ini ke Seluruh Minggu</button>
+            <button class="btn btn-primary btn-sm" id="btnAddSlot">+ Tambah Blok Waktu</button>
+          </div>
+        </div>
+
+        <div id="roadmapSlotList" class="slot-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-nav" aria-label="Navigasi Mobile">
+    <div class="mobile-nav-inner">
+      <button class="mobile-tab active" data-tab="dashboard">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+        Dashboard
+      </button>
+      <button class="mobile-tab" data-tab="checklist">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+        Checklist
+      </button>
+      <button class="mobile-tab" data-tab="tasks">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+        Tugas
+      </button>
+      <button class="mobile-tab" data-tab="logbook">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+        Logbook
+      </button>
+      <button class="mobile-tab" data-tab="roadmap">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon></svg>
+        Roadmap
+      </button>
+    </div>
+  </nav>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- Generic Modal Backdrop -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" id="modalBox" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 id="modalTitle">Judul</h3>
+        <button class="btn btn-ghost icon-close" id="btnCloseModal" aria-label="Tutup">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer" id="modalFooter"></div>
+    </div>
+  </div>
+
+<script>
+(function() {
+  "use strict";
+
+  const STORAGE_KEY = "pkl_tracker_2027_v1";
+  const THEME_KEY = "pkl_tracker_2027_theme";
+
+  const CHECKLIST_CATEGORIES = [
+    "Administrasi",
+    "Kesiapan Teknis",
+    "Pengenalan Instansi",
+    "Penampilan & Etika"
+  ];
+
+  const TASK_CATEGORIES = [
+    "Analisis Data",
+    "Pemodelan & Kuantitatif",
+    "Administrasi & Operasional",
+    "Pelaporan & Presentasi",
+    "Lainnya"
+  ];
+
+  const LOG_TYPES = [
+    "Orientasi",
+    "Pekerjaan Utama",
+    "Bimbingan/Diskusi",
+    "Rapat",
+    "Belajar Mandiri",
+    "Administrasi"
+  ];
+
+  const WEEKS_META = [
+    { id: "M1", label: "M1", range: "4–8 Jan 2027", start: "2027-01-04", end: "2027-01-08", defaultTarget: "Orientasi, Pengenalan Alur Kerja & Setup Lingkungan" },
+    { id: "M2", label: "M2", range: "11–15 Jan 2027", start: "2027-01-11", end: "2027-01-15", defaultTarget: "Pemetaan Data, Observasi Proses & Tugas Awal" },
+    { id: "M3", label: "M3", range: "18–22 Jan 2027", start: "2027-01-18", end: "2027-01-22", defaultTarget: "Pengumpulan, Validasi & Pembersihan Data" },
+    { id: "M4", label: "M4", range: "25–29 Jan 2027", start: "2027-01-25", end: "2027-01-29", defaultTarget: "Analisis Eksploratif & Evaluasi Tengah Periode" },
+    { id: "M5", label: "M5", range: "1–5 Feb 2027", start: "2027-02-01", end: "2027-02-05", defaultTarget: "Pendalaman Analisis / Pemodelan & Otomasi" },
+    { id: "M6", label: "M6", range: "8–12 Feb 2027", start: "2027-02-08", end: "2027-02-12", defaultTarget: "Validasi Hasil, Revisi Pembimbing & Finalisasi Output" },
+    { id: "M7", label: "M7", range: "15–19 Feb 2027", start: "2027-02-15", end: "2027-02-19", defaultTarget: "Penyusunan Draf Laporan PKL & Materi Presentasi" },
+    { id: "M8", label: "M8", range: "22–26 Feb 2027", start: "2027-02-22", end: "2027-02-26", defaultTarget: "Presentasi Akhir, Penyerahan Deliverables & Penutupan" }
+  ];
+
+  const DAYS_ID = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+  const MONTHS_ID = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+  const MONTHS_LONG_ID = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+
+  const DEFAULT_SLOTS = [
+    { start: "08:00", end: "09:00", title: "Check-in & Prioritas Harian", note: "Tinjau target hari ini dan cek arahan pembimbing." },
+    { start: "09:00", end: "12:00", title: "Deep Work / Tugas Utama", note: "Fokus pada pekerjaan inti tanpa distraksi." },
+    { start: "12:00", end: "13:00", title: "Istirahat Siang", note: "ISOMA." },
+    { start: "13:00", end: "15:30", title: "Eksekusi & Kolaborasi Tim", note: "Lanjutkan pengolahan data, diskusi, atau validasi." },
+    { start: "15:30", end: "16:30", title: "Review, Revisi & Penamaan File", note: "Rapikan versi file dengan format YYYYMMDD_nama-tugas_vX." },
+    { start: "16:30", end: "17:00", title: "Isi Logbook Harian & Rencana Besok", note: "Catat output dan kendala di tab Logbook Harian." }
+  ];
+
+  /* Helpers */
+  function escapeHtml(str) {
+    if (str === null || str === undefined) return "";
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function uid(prefix) {
+    return (prefix || "id") + "_" + Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
+  }
+
+  function formatFileName(dateStr, nameStr, version, ext) {
+    const cleanDate = String(dateStr || "20270104").replace(/[^0-9]/g, "").slice(0, 8) || "20270104";
+    const slug = String(nameStr || "nama-tugas")
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9\s-]/g, "")
+      .replace(/\s+/g, "-")
+      .replace(/-+/g, "-")
+      .replace(/^-|-$/g, "") || "nama-tugas";
+    const v = Math.max(1, parseInt(version, 10) || 1);
+    const cleanExt = ext ? (ext.startsWith(".") ? ext : "." + ext) : "";
+    return `${cleanDate}_${slug}_v${v}${cleanExt}`;
+  }
+
+  function calcDurationHours(start, end) {
+    if (!start || !end) return 0;
+    const [sh, sm] = start.split(":").map(Number);
+    const [eh, em] = end.split(":").map(Number);
+    if (isNaN(sh) || isNaN(sm) || isNaN(eh) || isNaN(em)) return 0;
+    const diff = (eh * 60 + em) - (sh * 60 + sm);
+    return diff > 0 ? Math.round((diff / 60) * 100) / 100 : 0;
+  }
+
+  function getWeekDates(startDateStr) {
+    const dates = [];
+    const d = new Date(startDateStr + "T00:00:00");
+    for (let i = 0; i < 5; i++) {
+      const cur = new Date(d);
+      cur.setDate(d.getDate() + i);
+      const y = cur.getFullYear();
+      const m = String(cur.getMonth() + 1).padStart(2, "0");
+      const day = String(cur.getDate()).padStart(2, "0");
+      dates.push(`${y}-${m}-${day}`);
+    }
+    return dates;
+  }
+
+  function getDayNameId(dateStr) {
+    const d = new Date(dateStr + "T00:00:00");
+    return isNaN(d.getTime()) ? "-" : DAYS_ID[d.getDay()];
+  }
+
+  function formatDateId(dateStr) {
+    if (!dateStr) return "-";
+    const d = new Date(dateStr + "T00:00:00");
+    if (isNaN(d.getTime())) return dateStr;
+    return `${d.getDate()} ${MONTHS_ID[d.getMonth()]} ${d.getFullYear()}`;
+  }
+
+  function formatDateLongId(dateStr) {
+    if (!dateStr) return "-";
+    const d = new Date(dateStr + "T00:00:00");
+    if (isNaN(d.getTime())) return dateStr;
+    return `${DAYS_ID[d.getDay()]}, ${d.getDate()} ${MONTHS_LONG_ID[d.getMonth()]} ${d.getFullYear()}`;
+  }
+
+  function mapDateToWeek(dateStr) {
+    for (const w of WEEKS_META) {
+      if (dateStr >= w.start && dateStr <= w.end) return w.id;
+    }
+    return dateStr < "2027-01-04" ? "M1" : "M8";
+  }
+
+  function csvCell(val) {
+    const s = val === null || val === undefined ? "" : String(val);
+    return `"${s.replace(/"/g, '""')}"`;
+  }
+
+  function downloadFile(content, filename, mimeType) {
+    const blob = new Blob([content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 500);
+  }
+
+  function todayCompact() {
+    const d = new Date();
+    return `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
+  }
+
+  function nowTimeLabel() {
+    const d = new Date();
+    return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+  }
+
+  function copyToClipboard(text, msg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast(msg || "Teks berhasil disalin!");
+      }).catch(() => fallbackCopy(text, msg));
+    } else {
+      fallbackCopy(text, msg);
+    }
+  }
+
+  function fallbackCopy(text, msg) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      showToast(msg || "Teks berhasil disalin!");
+    } catch (e) {
+      showToast("Gagal menyalin teks.", "error");
+    }
+    document.body.removeChild(ta);
+  }
+
+  /* Seed Data */
+  function createDefaultRoadmap() {
+    const roadmap = {};
+    WEEKS_META.forEach(w => {
+      const days = {};
+      getWeekDates(w.start).forEach((dateStr, idx) => {
+        days[dateStr] = DEFAULT_SLOTS.map((s, si) => ({
+          id: uid("sl"),
+          start: s.start,
+          end: s.end,
+          title: s.title,
+          note: s.note,
+          done: w.id === "M1" && idx === 0 && si < 2
+        }));
+      });
+      roadmap[w.id] = {
+        target: w.defaultTarget,
+        days
+      };
+    });
+    return roadmap;
+  }
+
+  function createSeedData() {
+    return {
+      profile: {
+        name: "Valenjuan Ignatius Wagiman",
+        nim: "241011030019",
+        program: "Matematika, FMIPA — Universitas Sam Ratulangi (UNSRAT)",
+        instansi: "PT Jasa Raharja",
+        periode: "4 Januari 2027 – 26 Februari 2027 (8 Minggu)",
+        pembimbingLapangan: "",
+        dosenPembimbing: ""
+      },
+      lastSaved: nowTimeLabel(),
+      checklist: [
+        // Administrasi (8)
+        { id: uid("chk"), category: "Administrasi", title: "Surat pengantar PKL dari FMIPA UNSRAT", note: "Cetak rangkap 2 dan simpan PDF.", done: true },
+        { id: uid("chk"), category: "Administrasi", title: "Surat penerimaan / balasan instansi PT Jasa Raharja", note: "Pastikan tanggal periode sesuai 4 Jan–26 Feb 2027.", done: true },
+        { id: uid("chk"), category: "Administrasi", title: "Transkrip nilai & KRS semester berjalan", note: "Siapkan salinan digital & cetak.", done: true },
+        { id: uid("chk"), category: "Administrasi", title: "CV terbaru (1 halaman, format PDF)", note: "Cantumkan skill Excel, R/Python, SQL.", done: true },
+        { id: uid("chk"), category: "Administrasi", title: "Fotokopi / scan KTP & KTM UNSRAT", note: "Untuk administrasi akses masuk gedung.", done: false },
+        { id: uid("chk"), category: "Administrasi", title: "Form NDA / pernyataan tata tertib instansi", note: "Tanda tangan di hari orientasi bila diminta.", done: false },
+        { id: uid("chk"), category: "Administrasi", title: "Buku logbook / template logbook PKL", note: "Gunakan tab Logbook Harian & cetak mingguan.", done: false },
+        { id: uid("chk"), category: "Administrasi", title: "Konfirmasi jadwal & PIC hari pertama", note: "Cek jam hadir dan ruang pertemuan.", done: false },
+        // Kesiapan Teknis (6)
+        { id: uid("chk"), category: "Kesiapan Teknis", title: "Penyiapan laptop, charger & backup awal", note: "Pastikan baterai sehat dan antivirus aktif.", done: true },
+        { id: uid("chk"), category: "Kesiapan Teknis", title: "Environment Excel / RStudio / Python / SQL siap pakai", note: "Uji paket pandas, openpyxl, tidyverse.", done: true },
+        { id: uid("chk"), category: "Kesiapan Teknis", title: "Struktur folder lokal 01_Data_Mentah s.d. 05_Laporan", note: "Pisahkan data mentah, olahan, script, output, laporan.", done: false },
+        { id: uid("chk"), category: "Kesiapan Teknis", title: "Template konvensi penamaan file YYYYMMDD_nama-tugas_v1", note: "Gunakan generator di tab Work Tracker.", done: false },
+        { id: uid("chk"), category: "Kesiapan Teknis", title: "Backup cloud / flashdisk eksternal", note: "Jadwalkan backup rutin setiap Jumat sore.", done: false },
+        { id: uid("chk"), category: "Kesiapan Teknis", title: "Verifikasi email aktif & keamanan akun (2FA)", note: "Untuk komunikasi formal dengan pembimbing.", done: false },
+        // Pengenalan Instansi (6)
+        { id: uid("chk"), category: "Pengenalan Instansi", title: "Profil & sejarah singkat PT Jasa Raharja", note: "Pelajari tugas pokok dan nilai perusahaan.", done: true },
+        { id: uid("chk"), category: "Pengenalan Instansi", title: "Struktur organisasi & unit penempatan", note: "Catat hierarki pelaporan di unit kerja.", done: false },
+        { id: uid("chk"), category: "Pengenalan Instansi", title: "Produk/layanan & alur data relevan", note: "Pahami alur santunan / data operasional dasar.", done: false },
+        { id: uid("chk"), category: "Pengenalan Instansi", title: "Budaya kerja, aturan berpakaian & jam kerja", note: "Cek ketentuan masuk/pulang dan istirahat.", done: false },
+        { id: uid("chk"), category: "Pengenalan Instansi", title: "Lokasi kantor & estimasi rute transportasi", note: "Uji estimasi waktu tempuh pagi hari.", done: false },
+        { id: uid("chk"), category: "Pengenalan Instansi", title: "Kontak PIC / pembimbing lapangan & darurat", note: "Simpan nomor WA dan email resmi.", done: false },
+        // Penampilan & Etika (4)
+        { id: uid("chk"), category: "Penampilan & Etika", title: "Pakaian formal rapi sesuai ketentuan instansi", note: "Kemeja berkerah & celana kain gelap.", done: false },
+        { id: uid("chk"), category: "Penampilan & Etika", title: "Jas almamater UNSRAT untuk hari pertama/serah terima", note: "Pastikan bersih dan sudah disetrika.", done: false },
+        { id: uid("chk"), category: "Penampilan & Etika", title: "Sepatu pantofel, ID/alat tulis & buku catatan kecil", note: "Selalu bawa pulpen saat briefing.", done: false },
+        { id: uid("chk"), category: "Penampilan & Etika", title: "Etika komunikasi WA/email formal & pertanyaan orientasi", note: "Siapkan 3–5 pertanyaan relevan tentang ekspektasi PKL.", done: false }
+      ],
+      tasks: [
+        {
+          id: "T-001",
+          name: "Orientasi & Ringkasan Alur Kerja Unit",
+          desc: "Merangkum struktur unit, alur kerja harian, dan jenis data yang digunakan selama PKL.",
+          category: "Administrasi & Operasional",
+          week: "M1",
+          dueDate: "2027-01-08",
+          priority: "Tinggi",
+          status: "Selesai",
+          fileDate: "20270108",
+          version: 1,
+          ext: ".docx",
+          pic: "Pembimbing Lapangan",
+          notes: "[Contoh] Selesai dipresentasikan singkat pada Jumat sore.",
+          revisions: [
+            { version: 1, timestamp: "2027-01-08 16:00", fileName: "20270108_orientasi-ringkasan-alur-kerja-unit_v1.docx", note: "Draf awal lengkap dan disetujui pembimbing." }
+          ]
+        },
+        {
+          id: "T-002",
+          name: "Setup Struktur Folder & Kamus Data Awal",
+          desc: "Membuat folder proyek lokal 01–05 dan mendokumentasikan definisi variabel utama.",
+          category: "Analisis Data",
+          week: "M2",
+          dueDate: "2027-01-15",
+          priority: "Tinggi",
+          status: "Berjalan",
+          fileDate: "20270112",
+          version: 2,
+          ext: ".xlsx",
+          pic: "Pembimbing Lapangan",
+          notes: "[Contoh] Menunggu konfirmasi beberapa kode kategori.",
+          revisions: [
+            { version: 1, timestamp: "2027-01-11 15:20", fileName: "20270111_setup-struktur-folder-kamus-data-awal_v1.xlsx", note: "Draf awal kamus data 18 kolom." },
+            { version: 2, timestamp: "2027-01-12 14:10", fileName: "20270112_setup-struktur-folder-kamus-data-awal_v2.xlsx", note: "Penambahan keterangan tipe data dan sumber tabel sesuai arahan PIC." }
+          ]
+        },
+        {
+          id: "T-003",
+          name: "Pembersihan & Validasi Dataset Triwulan",
+          desc: "Identifikasi missing value, duplikasi, serta inkonsistensi format tanggal.",
+          category: "Analisis Data",
+          week: "M3",
+          dueDate: "2027-01-22",
+          priority: "Tinggi",
+          status: "Revisi",
+          fileDate: "20270121",
+          version: 2,
+          ext: ".ipynb",
+          pic: "PIC Data",
+          notes: "[Contoh] Perlu cek ulang baris anomali di bulan Desember.",
+          revisions: [
+            { version: 1, timestamp: "2027-01-20 16:30", fileName: "20270120_pembersihan-validasi-dataset-triwulan_v1.ipynb", note: "Script cleaning dasar selesai." },
+            { version: 2, timestamp: "2027-01-21 15:45", fileName: "20270121_pembersihan-validasi-dataset-triwulan_v2.ipynb", note: "Feedback pembimbing: tambahkan ringkasan sebelum vs sesudah pembersihan." }
+          ]
+        },
+        {
+          id: "T-004",
+          name: "Analisis Eksploratif & Visualisasi Tren",
+          desc: "Statistik deskriptif dan grafik tren bulanan sebagai bahan evaluasi tengah periode.",
+          category: "Pemodelan & Kuantitatif",
+          week: "M4",
+          dueDate: "2027-01-29",
+          priority: "Sedang",
+          status: "Belum Mulai",
+          fileDate: "20270125",
+          version: 1,
+          ext: ".R",
+          pic: "Pembimbing Lapangan",
+          notes: "[Contoh] Dimulai setelah dataset M3 tervalidasi.",
+          revisions: []
+        },
+        {
+          id: "T-005",
+          name: "Otomasi Rekap Mingguan Excel",
+          desc: "Membuat template rekap otomatis menggunakan rumus/Pivot untuk mempercepat pelaporan.",
+          category: "Pemodelan & Kuantitatif",
+          week: "M5",
+          dueDate: "2027-02-05",
+          priority: "Sedang",
+          status: "Belum Mulai",
+          fileDate: "20270201",
+          version: 1,
+          ext: ".xlsx",
+          pic: "Staf Unit",
+          notes: "[Contoh] Opsional ditambah macro bila diperlukan.",
+          revisions: []
+        },
+        {
+          id: "T-006",
+          name: "Draf Laporan Akhir PKL & Slide Presentasi",
+          desc: "Menyusun laporan lengkap sesuai panduan FMIPA UNSRAT beserta paparan akhir.",
+          category: "Pelaporan & Presentasi",
+          week: "M7",
+          dueDate: "2027-02-19",
+          priority: "Tinggi",
+          status: "Belum Mulai",
+          fileDate: "20270215",
+          version: 1,
+          ext: ".pptx",
+          pic: "Dosen Pembimbing",
+          notes: "[Contoh] Gunakan rekap dari Dashboard > Rekap Laporan Akhir.",
+          revisions: []
+        }
+      ],
+      logbook: [
+        {
+          id: uid("lg"), date: "2027-01-04", start: "08:00", end: "16:30", duration: 8.5,
+          type: "Orientasi",
+          desc: "[Contoh] Penerimaan mahasiswa PKL, pengenalan lingkungan kerja dan aturan kantor di PT Jasa Raharja.",
+          output: "Catatan orientasi dan kontak PIC unit.",
+          issue: "Belum ada akses folder internal; tindak lanjut esok hari.",
+          taskId: "T-001", signoff: "Disetujui"
+        },
+        {
+          id: uid("lg"), date: "2027-01-05", start: "08:00", end: "16:30", duration: 8.5,
+          type: "Bimbingan/Diskusi",
+          desc: "[Contoh] Diskusi awal bersama pembimbing lapangan mengenai ruang lingkup tugas dan ekspektasi output.",
+          output: "Daftar target mingguan M1–M8.",
+          issue: "Tidak ada kendala berarti.",
+          taskId: "T-001", signoff: "Disetujui"
+        },
+        {
+          id: uid("lg"), date: "2027-01-06", start: "08:00", end: "16:00", duration: 8,
+          type: "Belajar Mandiri",
+          desc: "[Contoh] Mempelajari dokumen referensi layanan dan struktur tabel data yang akan digunakan.",
+          output: "Rangkuman alur data unit.",
+          issue: "Perlu klarifikasi beberapa singkatan kode internal.",
+          taskId: "T-001", signoff: "Menunggu"
+        },
+        {
+          id: uid("lg"), date: "2027-01-07", start: "08:00", end: "16:30", duration: 8.5,
+          type: "Pekerjaan Utama",
+          desc: "[Contoh] Menyiapkan struktur folder kerja 01–05 dan template penamaan file standar.",
+          output: "Folder proyek rapi siap pakai.",
+          issue: "Tidak ada.",
+          taskId: "T-002", signoff: "Menunggu"
+        },
+        {
+          id: uid("lg"), date: "2027-01-08", start: "08:00", end: "16:00", duration: 8,
+          type: "Rapat",
+          desc: "[Contoh] Review akhir minggu pertama dan penyampaian ringkasan alur kerja unit.",
+          output: "Dokumen ringkasan v1 disetujui.",
+          issue: "Tidak ada.",
+          taskId: "T-001", signoff: "Disetujui"
+        }
+      ],
+      roadmap: createDefaultRoadmap()
+    };
+  }
+
+  /* App State */
+  let state = loadState();
+  let activeTab = "dashboard";
+  let roadmapActiveWeek = "M1";
+  let roadmapActiveDayIdx = 0;
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.profile && Array.isArray(parsed.checklist) && Array.isArray(parsed.tasks) && Array.isArray(parsed.logbook) && parsed.roadmap) {
+          return parsed;
+        }
+      }
+    } catch (e) {
+      console.warn("Gagal membaca localStorage:", e);
+    }
+    const seed = createSeedData();
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(seed));
+    } catch (e) {}
+    return seed;
+  }
+
+  function saveState() {
+    state.lastSaved = nowTimeLabel();
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateSaveIndicator();
+    } catch (e) {
+      showToast("Gagal menyimpan ke localStorage (kuota penuh?).", "error");
+    }
+  }
+
+  function updateSaveIndicator() {
+    const el = document.getElementById("saveIndicator");
+    if (el) {
+      el.innerHTML = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Tersimpan otomatis ${escapeHtml(state.lastSaved || nowTimeLabel())}`;
+    }
+  }
+
+  /* Theme */
+  function initTheme() {
+    const saved = localStorage.getItem(THEME_KEY);
+    if (saved === "dark") {
+      document.documentElement.classList.add("dark");
+    }
+    renderThemeButton();
+  }
+
+  function toggleTheme() {
+    const isDark = document.documentElement.classList.toggle("dark");
+    localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
+    renderThemeButton();
+    renderCharts();
+  }
+
+  function renderThemeButton() {
+    const isDark = document.documentElement.classList.contains("dark");
+    const icon = document.getElementById("themeIcon");
+    const label = document.getElementById("themeLabel");
+    if (isDark) {
+      icon.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
+      label.textContent = "Terang";
+    } else {
+      icon.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
+      label.textContent = "Gelap";
+    }
+  }
+
+  /* Toast */
+  function showToast(message, type) {
+    const container = document.getElementById("toastContainer");
+    const toast = document.createElement("div");
+    toast.className = "toast" + (type ? " " + type : "");
+    toast.textContent = message;
+    container.appendChild(toast);
+    setTimeout(() => {
+      toast.style.opacity = "0";
+      toast.style.transition = "opacity 0.25s";
+      setTimeout(() => toast.remove(), 260);
+    }, 3000);
+  }
+
+  /* Modal Helpers */
+  const modalBackdrop = document.getElementById("modalBackdrop");
+  const modalBox = document.getElementById("modalBox");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalBody = document.getElementById("modalBody");
+  const modalFooter = document.getElementById("modalFooter");
+
+  function openModal({ title, bodyHtml, footerHtml, size }) {
+    modalBox.className = "modal" + (size ? " " + size : "");
+    modalTitle.textContent = title;
+    modalBody.innerHTML = bodyHtml;
+    modalFooter.innerHTML = footerHtml || "";
+    modalBackdrop.classList.add("open");
+  }
+
+  function closeModal() {
+    modalBackdrop.classList.remove("open");
+    document.body.classList.remove("printing-modal");
+  }
+
+  function openConfirm({ title, message, confirmText, confirmClass, onConfirm }) {
+    openModal({
+      title: title || "Konfirmasi",
+      size: "modal-sm",
+      bodyHtml: `<p style="margin:0;font-size:0.92rem;color:var(--text-muted);">${escapeHtml(message)}</p>`,
+      footerHtml: `
+        <button class="btn btn-outline" id="btnConfirmCancel">Batal</button>
+        <button class="btn ${confirmClass || "btn-danger"}" id="btnConfirmOk">${escapeHtml(confirmText || "Ya, Lanjutkan")}</button>
+      `
+    });
+    document.getElementById("btnConfirmCancel").onclick = closeModal;
+    document.getElementById("btnConfirmOk").onclick = () => {
+      closeModal();
+      if (typeof onConfirm === "function") onConfirm();
+    };
+  }
+
+  document.getElementById("btnCloseModal").onclick = closeModal;
+  modalBackdrop.addEventListener("click", (e) => {
+    if (e.target === modalBackdrop) closeModal();
+  });
+
+  /* Tab Switching */
+  window.switchTab = function(tabName) {
+    activeTab = tabName;
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+    const target = document.getElementById("tab-" + tabName);
+    if (target) target.classList.add("active");
+
+    document.querySelectorAll(".nav-tab, .mobile-tab").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.tab === tabName);
+    });
+
+    renderAll();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  document.querySelectorAll(".nav-tab, .mobile-tab").forEach(btn => {
+    btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+  });
+
+  /* Header Actions */
+  document.getElementById("btnThemeToggle").onclick = toggleTheme;
+
+  document.getElementById("btnOpenProfile").onclick = () => {
+    const p = state.profile;
+    openModal({
+      title: "Pengaturan Profil PKL",
+      bodyHtml: `
+        <div class="form-grid">
+          <div class="form-group full">
+            <label for="profName">Nama Mahasiswa</label>
+            <input type="text" id="profName" value="${escapeHtml(p.name)}">
+          </div>
+          <div class="form-group">
+            <label for="profNim">NIM</label>
+            <input type="text" id="profNim" value="${escapeHtml(p.nim)}">
+          </div>
+          <div class="form-group">
+            <label for="profInstansi">Instansi PKL</label>
+            <input type="text" id="profInstansi" value="${escapeHtml(p.instansi)}">
+          </div>
+          <div class="form-group full">
+            <label for="profProgram">Program Studi / Kampus</label>
+            <input type="text" id="profProgram" value="${escapeHtml(p.program)}">
+          </div>
+          <div class="form-group full">
+            <label for="profPeriode">Periode PKL</label>
+            <input type="text" id="profPeriode" value="${escapeHtml(p.periode)}">
+          </div>
+          <div class="form-group">
+            <label for="profPembLap">Pembimbing Lapangan (opsional)</label>
+            <input type="text" id="profPembLap" value="${escapeHtml(p.pembimbingLapangan)}" placeholder="Nama pembimbing lapangan">
+          </div>
+          <div class="form-group">
+            <label for="profDosen">Dosen Pembimbing (opsional)</label>
+            <input type="text" id="profDosen" value="${escapeHtml(p.dosenPembimbing)}" placeholder="Nama dosen pembimbing">
+          </div>
+        </div>
+      `,
+      footerHtml: `
+        <button class="btn btn-outline" onclick="closeModal()">Batal</button>
+        <button class="btn btn-primary" id="btnSaveProfile">Simpan Profil</button>
+      `
+    });
+    document.getElementById("btnSaveProfile").onclick = () => {
+      state.profile = {
+        name: document.getElementById("profName").value.trim() || "Mahasiswa",
+        nim: document.getElementById("profNim").value.trim(),
+        program: document.getElementById("profProgram").value.trim(),
+        instansi: document.getElementById("profInstansi").value.trim(),
+        periode: document.getElementById("profPeriode").value.trim(),
+        pembimbingLapangan: document.getElementById("profPembLap").value.trim(),
+        dosenPembimbing: document.getElementById("profDosen").value.trim()
+      };
+      saveState();
+      closeModal();
+      renderAll();
+      showToast("Profil PKL berhasil diperbarui.");
+    };
+  };
+
+  window.closeModal = closeModal;
+
+  document.getElementById("btnExportJson").onclick = () => {
+    const json = JSON.stringify(state, null, 2);
+    downloadFile(json, `Backup_PKL_Tracker_${todayCompact()}.json`, "application/json;charset=utf-8");
+    showToast("Backup JSON berhasil diunduh.");
+  };
+
+  document.getElementById("btnImportJson").onclick = () => {
+    document.getElementById("importFileInput").value = "";
+    document.getElementById("importFileInput").click();
+  };
+
+  document.getElementById("importFileInput").addEventListener("change", (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(reader.result);
+        if (!parsed || typeof parsed !== "object" || !parsed.profile || !Array.isArray(parsed.checklist) || !Array.isArray(parsed.tasks) || !Array.isArray(parsed.logbook) || !parsed.roadmap) {
+          showToast("Format file JSON tidak valid untuk PKL Tracker.", "error");
+          return;
+        }
+        openConfirm({
+          title: "Konfirmasi Import JSON",
+          message: `Anda akan mengganti seluruh data saat ini dengan file "${file.name}" (${parsed.tasks.length} tugas, ${parsed.logbook.length} logbook). Lanjutkan?`,
+          confirmText: "Import & Ganti Data",
+          confirmClass: "btn-primary",
+          onConfirm: () => {
+            state = parsed;
+            saveState();
+            renderAll();
+            showToast("Data berhasil diimpor dari JSON!");
+          }
+        });
+      } catch (err) {
+        showToast("Gagal membaca JSON: pastikan file tidak rusak.", "error");
+      }
+    };
+    reader.readAsText(file);
+  });
+
+  document.getElementById("btnResetData").onclick = () => {
+    openConfirm({
+      title: "Reset / Muat Ulang Data Contoh",
+      message: "Semua perubahan Anda di localStorage akan dihapus dan dikembalikan ke data awal (seed data). Tindakan ini tidak dapat dibatalkan.",
+      confirmText: "Ya, Reset Data",
+      confirmClass: "btn-danger",
+      onConfirm: () => {
+        state = createSeedData();
+        saveState();
+        renderAll();
+        showToast("Data berhasil direset ke contoh awal.");
+      }
+    });
+  };
+
+  /* ========== RENDER DASHBOARD ========== */
+  function renderDashboard() {
+    const p = state.profile;
+    document.getElementById("headerInstansi").textContent = p.instansi || "PT Jasa Raharja";
+    document.getElementById("heroGreeting").textContent = `Halo, ${p.name}!`;
+    document.getElementById("heroMeta").textContent = `${p.nim} • ${p.program} • ${p.instansi}`;
+    document.getElementById("heroPeriod").textContent = `Periode PKL: ${p.periode}`;
+
+    // Countdown / active workday calculation
+    const now = new Date();
+    const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const startMid = new Date(2027, 0, 4);
+    const endMid = new Date(2027, 1, 26);
+    const cVal = document.getElementById("countdownValue");
+    const cLbl = document.getElementById("countdownLabel");
+
+    if (todayMid < startMid) {
+      const diffDays = Math.ceil((startMid - todayMid) / 86400000);
+      cVal.textContent = `${diffDays} Hari`;
+      cLbl.textContent = "Menuju Mulai (4 Jan 2027)";
+    } else if (todayMid > endMid) {
+      cVal.textContent = "40/40";
+      cLbl.textContent = "PKL Selesai! 🎉";
+    } else {
+      let workdays = 0;
+      const cur = new Date(startMid);
+      while (cur <= todayMid) {
+        const day = cur.getDay();
+        if (day !== 0 && day !== 6) workdays++;
+        cur.setDate(cur.getDate() + 1);
+      }
+      cVal.textContent = `${workdays}/40`;
+      cLbl.textContent = "Hari Kerja Aktif";
+    }
+
+    // KPI Checklist
+    const chkTotal = state.checklist.length;
+    const chkDone = state.checklist.filter(c => c.done).length;
+    const chkPct = chkTotal ? Math.round((chkDone / chkTotal) * 100) : 0;
+    document.getElementById("kpiChecklistVal").textContent = `${chkDone}/${chkTotal}`;
+    document.getElementById("kpiChecklistBar").style.width = `${chkPct}%`;
+    document.getElementById("kpiChecklistMeta").textContent = `${chkPct}% siap`;
+
+    // KPI Tasks
+    const tTotal = state.tasks.length;
+    const tDone = state.tasks.filter(t => t.status === "Selesai").length;
+    const tRun = state.tasks.filter(t => t.status === "Berjalan").length;
+    const tRev = state.tasks.filter(t => t.status === "Revisi").length;
+    const tNot = state.tasks.filter(t => t.status === "Belum Mulai").length;
+    document.getElementById("kpiTasksTotal").textContent = `${tTotal} Tugas`;
+    document.getElementById("kpiTasksMeta").innerHTML = `
+      <span class="badge badge-emerald">Selesai: ${tDone}</span>
+      <span class="badge badge-cyan">Berjalan: ${tRun}</span>
+      <span class="badge badge-amber">Revisi: ${tRev}</span>
+      <span class="badge badge-slate">Belum: ${tNot}</span>
+    `;
+
+    // KPI Logbook
+    const uniqueDays = new Set(state.logbook.map(l => l.date)).size;
+    const totalHours = state.logbook.reduce((acc, l) => acc + (Number(l.duration) || 0), 0);
+    document.getElementById("kpiLogbookHours").textContent = `${totalHours.toFixed(1).replace(/\.0$/, "")} Jam`;
+    document.getElementById("kpiLogbookMeta").textContent = `${state.logbook.length} entri • ${uniqueDays} hari terisi`;
+
+    // KPI Roadmap
+    let slotTotal = 0, slotDone = 0;
+    Object.values(state.roadmap).forEach(w => {
+      Object.values(w.days || {}).forEach(arr => {
+        arr.forEach(s => {
+          slotTotal++;
+          if (s.done) slotDone++;
+        });
+      });
+    });
+    const rmPct = slotTotal ? Math.round((slotDone / slotTotal) * 100) : 0;
+    document.getElementById("kpiRoadmapVal").textContent = `${slotDone}/${slotTotal}`;
+    document.getElementById("kpiRoadmapBar").style.width = `${rmPct}%`;
+    document.getElementById("kpiRoadmapMeta").textContent = `${rmPct}% blok waktu selesai`;
+
+    renderCharts();
+
+    // Priority Tasks Compact List
+    const prioEl = document.getElementById("dashPriorityTasks");
+    const prioTasks = state.tasks
+      .filter(t => t.status !== "Selesai")
+      .sort((a, b) => {
+        const score = p => p === "Tinggi" ? 0 : p === "Sedang" ? 1 : 2;
+        if (score(a.priority) !== score(b.priority)) return score(a.priority) - score(b.priority);
+        return (a.dueDate || "9999-99-99").localeCompare(b.dueDate || "9999-99-99");
+      })
+      .slice(0, 5);
+
+    if (!prioTasks.length) {
+      prioEl.innerHTML = `<div class="empty-state" style="padding:14px;">Semua tugas sudah selesai! 🎉</div>`;
+    } else {
+      prioEl.innerHTML = prioTasks.map(t => `
+        <div class="compact-item">
+          <div style="min-width:0;">
+            <div style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(t.id)} — ${escapeHtml(t.name)}</div>
+            <div style="font-size:0.75rem;color:var(--text-soft);">Tenggat: ${formatDateId(t.dueDate)} • ${escapeHtml(t.week)}</div>
+          </div>
+          <span class="badge ${priorityBadgeClass(t.priority)}">${escapeHtml(t.priority)}</span>
+        </div>
+      `).join("");
+    }
+
+    // Pending Checklist Compact List
+    const chkEl = document.getElementById("dashPendingChecklist");
+    const pendingChk = state.checklist.filter(c => !c.done).slice(0, 5);
+    if (!pendingChk.length) {
+      chkEl.innerHTML = `<div class="empty-state" style="padding:14px;">Semua item Pra-PKL sudah dicentang!</div>`;
+    } else {
+      chkEl.innerHTML = pendingChk.map(c => `
+        <div class="compact-item">
+          <div style="min-width:0;">
+            <div style="font-weight:600;">${escapeHtml(c.title)}</div>
+            <div style="font-size:0.75rem;color:var(--text-soft);">${escapeHtml(c.category)}</div>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="toggleChecklistItem('${escapeHtml(c.id)}')">Selesai</button>
+        </div>
+      `).join("");
+    }
+  }
+
+  function renderCharts() {
+    // 1. Donut Chart Status Work Tracker
+    const counts = {
+      "Selesai": state.tasks.filter(t => t.status === "Selesai").length,
+      "Berjalan": state.tasks.filter(t => t.status === "Berjalan").length,
+      "Revisi": state.tasks.filter(t => t.status === "Revisi").length,
+      "Belum Mulai": state.tasks.filter(t => t.status === "Belum Mulai").length
+    };
+    const colors = {
+      "Selesai": "#059669",
+      "Berjalan": "#0284C7",
+      "Revisi": "#D97706",
+      "Belum Mulai": "#94A3B8"
+    };
+    const total = state.tasks.length;
+    const r = 56;
+    const circ = 2 * Math.PI * r;
+    let offset = 0;
+    let slices = "";
+
+    Object.entries(counts).forEach(([label, val]) => {
+      if (val <= 0 || total === 0) return;
+      const frac = val / total;
+      const dash = frac * circ;
+      slices += `<circle cx="75" cy="75" r="${r}" fill="none" stroke="${colors[label]}" stroke-width="22" stroke-dasharray="${dash} ${circ - dash}" stroke-dashoffset="${-offset}" transform="rotate(-90 75 75)"><title>${escapeHtml(label)}: ${val} (${Math.round(frac * 100)}%)</title></circle>`;
+      offset += dash;
+    });
+
+    const isDark = document.documentElement.classList.contains("dark");
+    const trackColor = isDark ? "#334155" : "#E2E8F0";
+    const textColor = isDark ? "#F1F5F9" : "#0F172A";
+    const subColor = isDark ? "#94A3B8" : "#64748B";
+
+    const donutSvg = `
+      <svg width="150" height="150" viewBox="0 0 150 150" aria-label="Donut chart status tugas">
+        <circle cx="75" cy="75" r="${r}" fill="none" stroke="${trackColor}" stroke-width="22"></circle>
+        ${slices}
+        <text x="75" y="72" text-anchor="middle" font-size="22" font-weight="800" fill="${textColor}">${total}</text>
+        <text x="75" y="90" text-anchor="middle" font-size="11" fill="${subColor}">Total Tugas</text>
+      </svg>
+    `;
+
+    const legendHtml = Object.entries(counts).map(([label, val]) => {
+      const pct = total ? Math.round((val / total) * 100) : 0;
+      return `
+        <div class="legend-item">
+          <span style="display:flex;align-items:center;gap:8px;">
+            <span class="legend-dot" style="background:${colors[label]}"></span>
+            ${escapeHtml(label)}
+          </span>
+          <strong>${val} <span style="font-weight:400;color:var(--text-soft);">(${pct}%)</span></strong>
+        </div>
+      `;
+    }).join("");
+
+    document.getElementById("chartStatusDonut").innerHTML = donutSvg + `<div class="legend-list">${legendHtml}</div>`;
+
+    // 2. Bar Chart Weekly Logbook Hours
+    const weekStats = WEEKS_META.map(w => {
+      const entries = state.logbook.filter(l => mapDateToWeek(l.date) === w.id);
+      const hours = entries.reduce((acc, l) => acc + (Number(l.duration) || 0), 0);
+      return { id: w.id, hours: Math.round(hours * 10) / 10, count: entries.length };
+    });
+    const maxHours = Math.max(10, ...weekStats.map(s => s.hours));
+    const chartW = 460;
+    const chartH = 165;
+    const padL = 32;
+    const padB = 34;
+    const padT = 18;
+    const plotH = chartH - padB - padT;
+    const stepX = (chartW - padL - 10) / 8;
+
+    let bars = "";
+    weekStats.forEach((s, i) => {
+      const x = padL + i * stepX + stepX * 0.18;
+      const bw = stepX * 0.64;
+      const bh = maxHours > 0 ? (s.hours / maxHours) * plotH : 0;
+      const y = padT + plotH - bh;
+      bars += `
+        <rect x="${x}" y="${padT}" width="${bw}" height="${plotH}" rx="4" fill="${trackColor}" opacity="0.35"></rect>
+        <rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="4" fill="#0D9488"><title>${s.id}: ${s.hours} jam (${s.count} entri)</title></rect>
+        <text x="${x + bw / 2}" y="${Math.max(12, y - 5)}" text-anchor="middle" font-size="10" font-weight="700" fill="${textColor}">${s.hours > 0 ? s.hours : ""}</text>
+        <text x="${x + bw / 2}" y="${chartH - 18}" text-anchor="middle" font-size="11" font-weight="700" fill="${textColor}">${s.id}</text>
+        <text x="${x + bw / 2}" y="${chartH - 5}" text-anchor="middle" font-size="9" fill="${subColor}">${s.count} entri</text>
+      `;
+    });
+
+    document.getElementById("chartWeeklyBar").innerHTML = `
+      <svg viewBox="0 0 ${chartW} ${chartH}" style="width:100%;height:auto;max-height:190px;" aria-label="Grafik batang jam kerja mingguan">
+        <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="${trackColor}" stroke-width="1"></line>
+        <line x1="${padL}" y1="${padT + plotH}" x2="${chartW - 6}" y2="${padT + plotH}" stroke="${trackColor}" stroke-width="1"></line>
+        <text x="${padL - 5}" y="${padT + 4}" text-anchor="end" font-size="9" fill="${subColor}">${Math.round(maxHours)}</text>
+        <text x="${padL - 5}" y="${padT + plotH}" text-anchor="end" font-size="9" fill="${subColor}">0</text>
+        ${bars}
+      </svg>
+    `;
+  }
+
+  /* ========== DELIVERABLES MODALS ========== */
+  document.getElementById("btnDashExportLogbook").onclick = () => {
+    const w = document.getElementById("dashLogbookWeekSelect").value;
+    exportLogbookCsv(w);
+  };
+
+  function buildSupervisorText() {
+    const p = state.profile;
+    const lines = [];
+    lines.push(`RINGKASAN PROGRES TUGAS PKL`);
+    lines.push(`Nama: ${p.name} (${p.nim})`);
+    lines.push(`Instansi: ${p.instansi}`);
+    lines.push(`Periode: ${p.periode}`);
+    lines.push(`Tanggal Ringkasan: ${formatDateLongId(new Date().toISOString().slice(0, 10))}`);
+    lines.push(``);
+    const total = state.tasks.length;
+    const done = state.tasks.filter(t => t.status === "Selesai").length;
+    const run = state.tasks.filter(t => t.status === "Berjalan").length;
+    const rev = state.tasks.filter(t => t.status === "Revisi").length;
+    const not = state.tasks.filter(t => t.status === "Belum Mulai").length;
+    lines.push(`Statistik: Total ${total} | Selesai ${done} | Berjalan ${run} | Revisi ${rev} | Belum Mulai ${not}`);
+    lines.push(``);
+    state.tasks.forEach(t => {
+      const fn = formatFileName(t.fileDate, t.name, t.version, t.ext);
+      lines.push(`• [${t.id}] ${t.name} (${t.week}) — Status: ${t.status} | Prioritas: ${t.priority} | Tenggat: ${t.dueDate}`);
+      lines.push(`  File aktif: ${fn}`);
+      if (t.notes) lines.push(`  Catatan: ${t.notes}`);
+    });
+    return lines.join("\n");
+  }
+
+  function openSupervisorSummaryModal() {
+    const p = state.profile;
+    const plainText = buildSupervisorText();
+    const rows = state.tasks.map(t => `
+      <tr>
+        <td>${escapeHtml(t.id)}</td>
+        <td><strong>${escapeHtml(t.name)}</strong><br><span class="mono" style="font-size:0.75rem;">${escapeHtml(formatFileName(t.fileDate, t.name, t.version, t.ext))}</span></td>
+        <td>${escapeHtml(t.week)}</td>
+        <td>${escapeHtml(t.dueDate)}</td>
+        <td>${escapeHtml(t.status)}</td>
+      </tr>
+    `).join("");
+
+    openModal({
+      title: "Ringkasan Tugas untuk Pembimbing Lapangan",
+      size: "modal-lg",
+      bodyHtml: `
+        <div class="report-preview" id="supervisorPrintArea">
+          <div style="font-weight:800;font-size:1.05rem;">Ringkasan Progres Tugas PKL</div>
+          <div>${escapeHtml(p.name)} (${escapeHtml(p.nim)}) — ${escapeHtml(p.instansi)}</div>
+          <div style="color:var(--text-soft);font-size:0.8rem;margin-bottom:10px;">${escapeHtml(p.program)} • ${escapeHtml(p.periode)}</div>
+          <div class="table-wrap" style="display:block;">
+            <table>
+              <thead><tr><th>ID</th><th>Nama Tugas & File</th><th>Minggu</th><th>Tenggat</th><th>Status</th></tr></thead>
+              <tbody>${rows || `<tr><td colspan="5" style="text-align:center;">Belum ada tugas.</td></tr>`}</tbody>
+            </table>
+          </div>
+          <h4>Versi Teks (Siap Tempel ke WA/Email)</h4>
+          <pre style="white-space:pre-wrap;font-family:var(--font);font-size:0.8rem;background:var(--surface);padding:10px;border:1px solid var(--border);border-radius:6px;margin:0;">${escapeHtml(plainText)}</pre>
+        </div>
+      `,
+      footerHtml: `
+        <button class="btn btn-outline" id="btnCopySupText">Salin Teks</button>
+        <button class="btn btn-outline" id="btnSupExportCsv">Export CSV Tugas</button>
+        <button class="btn btn-navy" id="btnSupPrint">Cetak / PDF</button>
+      `
+    });
+    document.getElementById("btnCopySupText").onclick = () => copyToClipboard(plainText, "Ringkasan tugas berhasil disalin!");
+    document.getElementById("btnSupExportCsv").onclick = exportTasksCsv;
+    document.getElementById("btnSupPrint").onclick = () => {
+      document.body.classList.add("printing-modal");
+      window.print();
+      setTimeout(() => document.body.classList.remove("printing-modal"), 400);
+    };
+  }
+
+  document.getElementById("btnOpenSupervisorModal").onclick = openSupervisorSummaryModal;
+  document.getElementById("btnTasksOpenSummary").onclick = openSupervisorSummaryModal;
+
+  document.getElementById("btnOpenFinalReportModal").onclick = () => {
+    const p = state.profile;
+    const totalHours = state.logbook.reduce((a, b) => a + (Number(b.duration) || 0), 0);
+    const weekRows = WEEKS_META.map(w => {
+      const entries = state.logbook.filter(l => mapDateToWeek(l.date) === w.id);
+      const hrs = entries.reduce((a, b) => a + (Number(b.duration) || 0), 0);
+      return `<tr><td>${w.id} (${w.range})</td><td>${entries.length}</td><td>${hrs.toFixed(1).replace(/\.0$/, "")} jam</td></tr>`;
+    }).join("");
+
+    const doneTasks = state.tasks.filter(t => t.status === "Selesai");
+    const taskCatRows = TASK_CATEGORIES.map(cat => {
+      const all = state.tasks.filter(t => t.category === cat);
+      const done = all.filter(t => t.status === "Selesai").length;
+      return `<tr><td>${escapeHtml(cat)}</td><td>${all.length}</td><td>${done}</td></tr>`;
+    }).join("");
+
+    const finalText = [
+      `REKAP LAPORAN AKHIR PKL`,
+      `Nama: ${p.name}`,
+      `NIM: ${p.nim}`,
+      `Program Studi: ${p.program}`,
+      `Instansi: ${p.instansi}`,
+      `Periode: ${p.periode}`,
+      `Pembimbing Lapangan: ${p.pembimbingLapangan || "-"}`,
+      `Dosen Pembimbing: ${p.dosenPembimbing || "-"}`,
+      ``,
+      `Total Jam Logbook: ${totalHours.toFixed(1)} jam (${state.logbook.length} entri)`,
+      `Total Tugas: ${state.tasks.length} (${doneTasks.length} selesai)`,
+      ``,
+      `Daftar Output Tugas:`
+    ].concat(state.tasks.map(t => `- [${t.id}] ${t.name} (${t.status}, v${t.version}) — ${formatFileName(t.fileDate, t.name, t.version, t.ext)}`)).join("\n");
+
+    openModal({
+      title: "Rekap Laporan Akhir PKL",
+      size: "modal-lg",
+      bodyHtml: `
+        <div class="report-preview">
+          <div style="text-align:center;margin-bottom:12px;">
+            <div style="font-size:1.1rem;font-weight:800;">REKAP LAPORAN AKHIR PRAKTIK KERJA LAPANGAN</div>
+            <div style="color:var(--text-soft);font-size:0.84rem;">${escapeHtml(p.instansi)} • ${escapeHtml(p.periode)}</div>
+          </div>
+
+          <h4>1. Identitas Mahasiswa & Pembimbing</h4>
+          <table style="margin-bottom:10px;">
+            <tbody>
+              <tr><td style="width:36%;font-weight:600;">Nama / NIM</td><td>${escapeHtml(p.name)} / ${escapeHtml(p.nim)}</td></tr>
+              <tr><td style="font-weight:600;">Program Studi / Kampus</td><td>${escapeHtml(p.program)}</td></tr>
+              <tr><td style="font-weight:600;">Instansi PKL</td><td>${escapeHtml(p.instansi)}</td></tr>
+              <tr><td style="font-weight:600;">Pembimbing Lapangan</td><td>${escapeHtml(p.pembimbingLapangan || "-")}</td></tr>
+              <tr><td style="font-weight:600;">Dosen Pembimbing</td><td>${escapeHtml(p.dosenPembimbing || "-")}</td></tr>
+            </tbody>
+          </table>
+
+          <h4>2. Rekap Jam Kerja per Minggu (Total: ${totalHours.toFixed(1).replace(/\.0$/, "")} Jam)</h4>
+          <table style="margin-bottom:10px;">
+            <thead><tr><th>Minggu</th><th>Jumlah Entri</th><th>Total Jam</th></tr></thead>
+            <tbody>${weekRows}</tbody>
+          </table>
+
+          <h4>3. Ringkasan Tugas per Kategori</h4>
+          <table style="margin-bottom:10px;">
+            <thead><tr><th>Kategori</th><th>Total Tugas</th><th>Selesai</th></tr></thead>
+            <tbody>${taskCatRows}</tbody>
+          </table>
+
+          <h4>4. Daftar Output & Revisi Akhir</h4>
+          <ul style="margin:6px 0 0;padding-left:18px;">
+            ${state.tasks.map(t => `
+              <li style="margin-bottom:4px;">
+                <strong>[${escapeHtml(t.id)}] ${escapeHtml(t.name)}</strong> (${escapeHtml(t.status)}, v${t.version}) —
+                <code class="mono">${escapeHtml(formatFileName(t.fileDate, t.name, t.version, t.ext))}</code>
+              </li>
+            `).join("") || "<li>Belum ada tugas.</li>"}
+          </ul>
+
+          <h4>5. Catatan Evaluasi</h4>
+          <p style="margin:4px 0;color:var(--text-muted);">Seluruh kegiatan PKL selama periode 4 Januari 2027 hingga 26 Februari 2027 telah didokumentasikan secara terstruktur. Silakan tambahkan refleksi akhir sebelum menyalin ke dokumen laporan Word atau mencetak PDF.</p>
+        </div>
+      `,
+      footerHtml: `
+        <button class="btn btn-outline" id="btnCopyFinalReport">Salin Teks ke Word</button>
+        <button class="btn btn-navy" id="btnPrintFinalReport">Cetak / Simpan PDF</button>
+      `
+    });
+    document.getElementById("btnCopyFinalReport").onclick = () => copyToClipboard(finalText, "Rekap laporan akhir berhasil disalin!");
+    document.getElementById("btnPrintFinalReport").onclick = () => {
+      document.body.classList.add("printing-modal");
+      window.print();
+      setTimeout(() => document.body.classList.remove("printing-modal"), 400);
+    };
+  };
+
+  /* ========== RENDER CHECKLIST ========== */
+  function renderChecklist() {
+    const total = state.checklist.length;
+    const done = state.checklist.filter(c => c.done).length;
+    const pct = total ? Math.round((done / total) * 100) : 0;
+    document.getElementById("checklistTotalBadge").textContent = `${done}/${total} (${pct}%)`;
+    document.getElementById("checklistTotalBar").style.width = `${pct}%`;
+
+    // Category progress bars
+    document.getElementById("checklistCatStats").innerHTML = CHECKLIST_CATEGORIES.map(cat => {
+      const items = state.checklist.filter(c => c.category === cat);
+      const cd = items.filter(c => c.done).length;
+      const cp = items.length ? Math.round((cd / items.length) * 100) : 0;
+      return `
+        <div class="cat-stat">
+          <div class="cat-stat-head">
+            <span>${escapeHtml(cat)}</span>
+            <span style="color:var(--teal-text);">${cd}/${items.length} (${cp}%)</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:${cp}%"></div></div>
+        </div>
+      `;
+    }).join("");
+
+    const search = document.getElementById("checkSearch").value.trim().toLowerCase();
+    const fCat = document.getElementById("checkFilterCat").value;
+    const fStat = document.getElementById("checkFilterStatus").value;
+
+    const filtered = state.checklist.filter(item => {
+      if (fCat !== "ALL" && item.category !== fCat) return false;
+      if (fStat === "DONE" && !item.done) return false;
+      if (fStat === "PENDING" && item.done) return false;
+      if (search && !item.title.toLowerCase().includes(search) && !(item.note || "").toLowerCase().includes(search)) return false;
+      return true;
+    });
+
+    const listEl = document.getElementById("checklistList");
+    if (!filtered.length) {
+      listEl.innerHTML = `<div class="empty-state">Tidak ada item checklist yang sesuai filter.</div>`;
+      return;
+    }
+
+    listEl.innerHTML = filtered.map(item => `
+      <div class="check-item ${item.done ? "done" : ""}">
+        <input type="checkbox" ${item.done ? "checked" : ""} onchange="toggleChecklistItem('${escapeHtml(item.id)}')" aria-label="Tandai ${escapeHtml(item.title)}">
+        <div class="check-body">
+          <div class="check-title">${escapeHtml(item.title)}</div>
+          <div style="margin-top:4px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <span class="badge badge-slate">${escapeHtml(item.category)}</span>
+            ${item.note ? `<span class="check-note" style="margin:0;">${escapeHtml(item.note)}</span>` : ""}
+          </div>
+        </div>
+        <div class="check-actions">
+          <button class="btn btn-ghost btn-sm" onclick="openChecklistModal('${escapeHtml(item.id)}')" title="Edit">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+          </button>
+          <button class="btn btn-ghost btn-sm" onclick="deleteChecklistItem('${escapeHtml(item.id)}')" title="Hapus" style="color:var(--rose);">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path></svg>
+          </button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  window.toggleChecklistItem = function(id) {
+    const item = state.checklist.find(c => c.id === id);
+    if (!item) return;
+    item.done = !item.done;
+    saveState();
+    renderAll();
+  };
+
+  window.openChecklistModal = function(id) {
+    const existing = id ? state.checklist.find(c => c.id === id) : null;
+    openModal({
+      title: existing ? "Edit Item Checklist" : "Tambah Item Checklist",
+      size: "modal-sm",
+      bodyHtml: `
+        <div class="form-grid">
+          <div class="form-group full">
+            <label for="chkCat">Kategori</label>
+            <select id="chkCat">
+              ${CHECKLIST_CATEGORIES.map(c => `<option value="${escapeHtml(c)}" ${existing && existing.category === c ? "selected" : ""}>${escapeHtml(c)}</option>`).join("")}
+            </select>
+          </div>
+          <div class="form-group full">
+            <label for="chkTitle">Nama Item</label>
+            <input type="text" id="chkTitle" value="${existing ? escapeHtml(existing.title) : ""}" placeholder="Contoh: Fotokopi KTM">
+          </div>
+          <div class="form-group full">
+            <label for="chkNote">Catatan (opsional)</label>
+            <textarea id="chkNote" placeholder="Keterangan tambahan...">${existing ? escapeHtml(existing.note) : ""}</textarea>
+          </div>
+        </div>
+      `,
+      footerHtml: `
+        <button class="btn btn-outline" onclick="closeModal()">Batal</button>
+        <button class="btn btn-primary" id="btnSaveChk">Simpan</button>
+      `
+    });
+    document.getElementById("btnSaveChk").onclick = () => {
+      const title = document.getElementById("chkTitle").value.trim();
+      if (!title) {
+        showToast("Nama item wajib diisi.", "warning");
+        return;
+      }
+      const category = document.getElementById("chkCat").value;
+      const note = document.getElementById("chkNote").value.trim();
+      if (existing) {
+        existing.title = title;
+        existing.category = category;
+        existing.note = note;
+        showToast("Item checklist diperbarui.");
+      } else {
+        state.checklist.push({ id: uid("chk"), category, title, note, done: false });
+        showToast("Item checklist ditambahkan.");
+      }
+      saveState();
+      closeModal();
+      renderAll();
+    };
+  };
+
+  window.deleteChecklistItem = function(id) {
+    openConfirm({
+      title: "Hapus Item Checklist",
+      message: "Yakin ingin menghapus item ini dari Checklist Pra-PKL?",
+      confirmText: "Hapus",
+      onConfirm: () => {
+        state.checklist = state.checklist.filter(c => c.id !== id);
+        saveState();
+        renderAll();
+        showToast("Item checklist dihapus.");
+      }
+    });
+  };
+
+  document.getElementById("btnAddChecklist").onclick = () => openChecklistModal(null);
+  document.getElementById("checkSearch").addEventListener("input", renderChecklist);
+  document.getElementById("checkFilterCat").addEventListener("change", renderChecklist);
+  document.getElementById("checkFilterStatus").addEventListener("change", renderChecklist);
+
+  /* ========== GENERATOR NAMA FILE ========== */
+  const genDate = document.getElementById("genDate");
+  const genName = document.getElementById("genName");
+  const genVersion = document.getElementById("genVersion");
+  const genExt = document.getElementById("genExt");
+  genDate.value = "20270104";
+  genExt.value = ".xlsx";
+
+  function updateGenPreview() {
+    document.getElementById("genPreview").textContent = formatFileName(genDate.value, genName.value, genVersion.value, genExt.value);
+  }
+  [genDate, genName, genVersion, genExt].forEach(el => el.addEventListener("input", updateGenPreview));
+  genExt.addEventListener("change", updateGenPreview);
+  updateGenPreview();
+
+  document.getElementById("btnCopyGen").onclick = () => {
+    copyToClipboard(document.getElementById("genPreview").textContent, "Nama file berhasil disalin!");
+  };
+
+  /* ========== RENDER WORK TRACKER ========== */
+  function priorityBadgeClass(p) {
+    if (p === "Tinggi") return "badge-rose";
+    if (p === "Sedang") return "badge-amber";
+    return "badge-slate";
+  }
+
+  function statusBadgeClass(s) {
+    if (s === "Selesai") return "badge-emerald";
+    if (s === "Berjalan") return "badge-cyan";
+    if (s === "Revisi") return "badge-amber";
+    return "badge-slate";
+  }
+
+  function nextTaskId() {
+    let max = 0;
+    state.tasks.forEach(t => {
+      const m = /^T-(\d+)$/.exec(t.id);
+      if (m) max = Math.max(max, parseInt(m[1], 10));
+    });
+    return "T-" + String(max + 1).padStart(3, "0");
+  }
+
+  function renderTasks() {
+    const search = document.getElementById("taskSearch").value.trim().toLowerCase();
+    const fStatus = document.getElementById("taskFilterStatus").value;
+    const fPrio = document.getElementById("taskFilterPriority").value;
+    const fWeek = document.getElementById("taskFilterWeek").value;
+    const fCat = document.getElementById("taskFilterCat").value;
+
+    const filtered = state.tasks.filter(t => {
+      if (fStatus !== "ALL" && t.status !== fStatus) return false;
+      if (fPrio !== "ALL" && t.priority !== fPrio) return false;
+      if (fWeek !== "ALL" && t.week !== fWeek) return false;
+      if (fCat !== "ALL" && t.category !== fCat) return false;
+      if (search) {
+        const hay = `${t.id} ${t.name} ${t.desc} ${t.pic} ${t.notes}`.toLowerCase();
+        if (!hay.includes(search)) return false;
+      }
+      return true;
+    });
+
+    const tbody = document.getElementById("tasksTableBody");
+    const mobile = document.getElementById("tasksMobileCards");
+
+    if (!filtered.length) {
+      tbody.innerHTML = `<tr><td colspan="8" class="empty-state">Tidak ada tugas yang sesuai filter.</td></tr>`;
+      mobile.innerHTML = `<div class="empty-state">Tidak ada tugas yang sesuai filter.</div>`;
+      return;
+    }
+
+    tbody.innerHTML = filtered.map(t => {
+      const fn = formatFileName(t.fileDate, t.name, t.version, t.ext);
+      const revCount = (t.revisions || []).length;
+      return `
+        <tr>
+          <td><strong>${escapeHtml(t.id)}</strong></td>
+          <td>
+            <div style="font-weight:700;">${escapeHtml(t.name)}</div>
+            <div style="font-size:0.76rem;color:var(--text-soft);margin-top:2px;">${escapeHtml(t.desc)}</div>
+            <div style="display:flex;align-items:center;gap:6px;margin-top:5px;flex-wrap:wrap;">
+              <code class="mono" style="font-size:0.74rem;color:var(--teal-text);background:var(--teal-soft);padding:2px 6px;border-radius:4px;">${escapeHtml(fn)}</code>
+              <button class="btn btn-ghost btn-sm" style="padding:2px 6px;min-height:24px;font-size:0.72rem;" onclick="copyTaskFileName('${escapeHtml(t.id)}')">Salin</button>
+            </div>
+          </td>
+          <td>
+            <span class="badge badge-slate">${escapeHtml(t.category)}</span><br>
+            <span class="badge badge-cyan" style="margin-top:4px;">${escapeHtml(t.week)}</span>
+          </td>
+          <td style="white-space:nowrap;">${formatDateId(t.dueDate)}</td>
+          <td><span class="badge ${priorityBadgeClass(t.priority)}">${escapeHtml(t.priority)}</span></td>
+          <td>
+            <select class="status-select" onchange="changeTaskStatus('${escapeHtml(t.id)}', this.value)" aria-label="Status ${escapeHtml(t.id)}">
+              ${["Belum Mulai", "Berjalan", "Revisi", "Selesai"].map(s => `<option value="${s}" ${t.status === s ? "selected" : ""}>${s}</option>`).join("")}
+            </select>
+          </td>
+          <td>
+            <button class="btn btn-outline btn-sm" onclick="openRevisionModal('${escapeHtml(t.id)}')">v${t.version} (${revCount})</button>
+          </td>
+          <td style="white-space:nowrap;">
+            <button class="btn btn-ghost btn-sm" onclick="openTaskModal('${escapeHtml(t.id)}')" title="Edit">Edit</button>
+            <button class="btn btn-ghost btn-sm" style="color:var(--rose);" onclick="deleteTask('${escapeHtml(t.id)}')" title="Hapus">Hapus</button>
+          </td>
+        </tr>
+      `;
+    }).join("");
+
+    mobile.innerHTML = filtered.map(t => {
+      const fn = formatFileName(t.fileDate, t.name, t.version, t.ext);
+      const revCount = (t.revisions || []).length;
+      return `
+        <div class="item-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <strong>${escapeHtml(t.id)} • ${escapeHtml(t.week)}</strong>
+            <span class="badge ${priorityBadgeClass(t.priority)}">${escapeHtml(t.priority)}</span>
+          </div>
+          <div style="font-weight:700;font-size:0.95rem;">${escapeHtml(t.name)}</div>
+          <div style="font-size:0.8rem;color:var(--text-soft);">${escapeHtml(t.desc)}</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <span class="badge badge-slate">${escapeHtml(t.category)}</span>
+            <span class="badge ${statusBadgeClass(t.status)}">${escapeHtml(t.status)}</span>
+            <span class="badge badge-cyan">Tenggat: ${formatDateId(t.dueDate)}</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;background:var(--surface-alt);padding:6px 8px;border-radius:6px;">
+            <code class="mono" style="font-size:0.72rem;">${escapeHtml(fn)}</code>
+            <button class="btn btn-outline btn-sm" onclick="copyTaskFileName('${escapeHtml(t.id)}')">Salin</button>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-top:4px;">
+            <select class="status-select" onchange="changeTaskStatus('${escapeHtml(t.id)}', this.value)">
+              ${["Belum Mulai", "Berjalan", "Revisi", "Selesai"].map(s => `<option value="${s}" ${t.status === s ? "selected" : ""}>${s}</option>`).join("")}
+            </select>
+            <div style="display:flex;gap:4px;">
+              <button class="btn btn-outline btn-sm" onclick="openRevisionModal('${escapeHtml(t.id)}')">Revisi v${t.version} (${revCount})</button>
+              <button class="btn btn-outline btn-sm" onclick="openTaskModal('${escapeHtml(t.id)}')">Edit</button>
+              <button class="btn btn-ghost btn-sm" style="color:var(--rose);" onclick="deleteTask('${escapeHtml(t.id)}')">Hapus</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  window.copyTaskFileName = function(id) {
+    const t = state.tasks.find(x => x.id === id);
+    if (!t) return;
+    copyToClipboard(formatFileName(t.fileDate, t.name, t.version, t.ext), "Nama file tugas disalin!");
+  };
+
+  window.changeTaskStatus = function(id, status) {
+    const t = state.tasks.find(x => x.id === id);
+    if (!t) return;
+    t.status = status;
+    saveState();
+    renderAll();
+    showToast(`Status ${id} diubah ke ${status}.`);
+  };
+
+  window.openTaskModal = function(id) {
+    const ex = id ? state.tasks.find(x => x.id === id) : null;
+    openModal({
+      title: ex ? `Edit Tugas ${ex.id}` : "Tambah Tugas Baru",
+      bodyHtml: `
+        <div class="form-grid">
+          <div class="form-group full">
+            <label for="tName">Nama Tugas</label>
+            <input type="text" id="tName" value="${ex ? escapeHtml(ex.name) : ""}" placeholder="Contoh: Analisis Data Klaim Bulanan">
+          </div>
+          <div class="form-group full">
+            <label for="tDesc">Deskripsi / Output</label>
+            <textarea id="tDesc" placeholder="Output yang diharapkan...">${ex ? escapeHtml(ex.desc) : ""}</textarea>
+          </div>
+          <div class="form-group">
+            <label for="tCat">Kategori</label>
+            <select id="tCat">
+              ${TASK_CATEGORIES.map(c => `<option value="${escapeHtml(c)}" ${ex && ex.category === c ? "selected" : ""}>${escapeHtml(c)}</option>`).join("")}
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="tWeek">Minggu Target</label>
+            <select id="tWeek">
+              ${WEEKS_META.map(w => `<option value="${w.id}" ${ex && ex.week === w.id ? "selected" : ""}>${w.id} (${w.range})</option>`).join("")}
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="tDue">Tenggat</label>
+            <input type="date" id="tDue" value="${ex ? escapeHtml(ex.dueDate) : "2027-01-15"}">
+          </div>
+          <div class="form-group">
+            <label for="tPrio">Prioritas</label>
+            <select id="tPrio">
+              ${["Rendah", "Sedang", "Tinggi"].map(p => `<option value="${p}" ${ex && ex.priority === p ? "selected" : (!ex && p === "Sedang" ? "selected" : "")}>${p}</option>`).join("")}
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="tStatus">Status</label>
+            <select id="tStatus">
+              ${["Belum Mulai", "Berjalan", "Revisi", "Selesai"].map(s => `<option value="${s}" ${ex && ex.status === s ? "selected" : ""}>${s}</option>`).join("")}
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="tPic">PIC / Pemberi Tugas</label>
+            <input type="text" id="tPic" value="${ex ? escapeHtml(ex.pic) : ""}" placeholder="Pembimbing Lapangan">
+          </div>
+          <div class="form-group">
+            <label for="tFileDate">Tanggal File (YYYYMMDD)</label>
+            <input type="text" id="tFileDate" maxlength="8" value="${ex ? escapeHtml(ex.fileDate) : "20270104"}">
+          </div>
+          <div class="form-group" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <div>
+              <label for="tVer">Versi Aktif</label>
+              <input type="number" id="tVer" min="1" value="${ex ? ex.version : 1}">
+            </div>
+            <div>
+              <label for="tExt">Ekstensi</label>
+              <select id="tExt">
+                <option value="">(None)</option>
+                ${[".xlsx", ".docx", ".pdf", ".pptx", ".csv", ".R", ".ipynb", ".py", ".sql", ".zip"].map(ext => `<option value="${ext}" ${ex && ex.ext === ext ? "selected" : ""}>${ext}</option>`).join("")}
+              </select>
+            </div>
+          </div>
+          <div class="form-group full">
+            <label for="tNotes">Catatan</label>
+            <input type="text" id="tNotes" value="${ex ? escapeHtml(ex.notes) : ""}" placeholder="Catatan tambahan...">
+          </div>
+        </div>
+      `,
+      footerHtml: `
+        <button class="btn btn-outline" onclick="closeModal()">Batal</button>
+        <button class="btn btn-primary" id="btnSaveTask">Simpan Tugas</button>
+      `
+    });
+    document.getElementById("btnSaveTask").onclick = () => {
+      const name = document.getElementById("tName").value.trim();
+      if (!name) {
+        showToast("Nama tugas wajib diisi.", "warning");
+        return;
+      }
+      const data = {
+        name,
+        desc: document.getElementById("tDesc").value.trim(),
+        category: document.getElementById("tCat").value,
+        week: document.getElementById("tWeek").value,
+        dueDate: document.getElementById("tDue").value,
+        priority: document.getElementById("tPrio").value,
+        status: document.getElementById("tStatus").value,
+        pic: document.getElementById("tPic").value.trim(),
+        fileDate: document.getElementById("tFileDate").value.trim() || "20270104",
+        version: Math.max(1, parseInt(document.getElementById("tVer").value, 10) || 1),
+        ext: document.getElementById("tExt").value,
+        notes: document.getElementById("tNotes").value.trim()
+      };
+      if (ex) {
+        Object.assign(ex, data);
+        showToast(`Tugas ${ex.id} diperbarui.`);
+      } else {
+        const newId = nextTaskId();
+        state.tasks.push({
+          id: newId,
+          ...data,
+          revisions: []
+        });
+        showToast(`Tugas ${newId} ditambahkan.`);
+      }
+      saveState();
+      closeModal();
+      renderAll();
+    };
+  };
+
+  window.deleteTask = function(id) {
+    openConfirm({
+      title: `Hapus Tugas ${id}`,
+      message: "Yakin ingin menghapus tugas ini beserta riwayat revisinya?",
+      confirmText: "Hapus",
+      onConfirm: () => {
+        state.tasks = state.tasks.filter(t => t.id !== id);
+        saveState();
+        renderAll();
+        showToast(`Tugas ${id} dihapus.`);
+      }
+    });
+  };
+
+  window.openRevisionModal = function(id) {
+    const t = state.tasks.find(x => x.id === id);
+    if (!t) return;
+    if (!Array.isArray(t.revisions)) t.revisions = [];
+    const nextVer = (parseInt(t.version, 10) || 1) + 1;
+    const revHtml = t.revisions.length
+      ? t.revisions.slice().reverse().map(r => `
+          <div class="rev-item">
+            <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:4px;">
+              <span class="badge badge-teal">v${r.version}</span>
+              <span style="font-size:0.75rem;color:var(--text-soft);">${escapeHtml(r.timestamp)}</span>
+            </div>
+            <div class="mono" style="font-size:0.76rem;color:var(--cyan-text);margin-bottom:4px;">${escapeHtml(r.fileName)}</div>
+            <div style="font-size:0.84rem;">${escapeHtml(r.note)}</div>
+          </div>
+        `).join("")
+      : `<div class="empty-state" style="padding:14px;">Belum ada catatan revisi tersimpan.</div>`;
+
+    openModal({
+      title: `Riwayat Revisi — ${t.id} (${t.name})`,
+      bodyHtml: `
+        <div class="rev-list">${revHtml}</div>
+        <div style="border-top:1px solid var(--border);padding-top:14px;">
+          <h4 style="margin:0 0 10px;font-size:0.92rem;">+ Tambah Revisi Baru (Otomatis naik ke v${nextVer})</h4>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="revDate">Tanggal File (YYYYMMDD)</label>
+              <input type="text" id="revDate" maxlength="8" value="${todayCompact()}">
+            </div>
+            <div class="form-group">
+              <label>Nama File Versi Baru</label>
+              <div class="mono" id="revFilePreview" style="padding:8px 10px;background:var(--surface-alt);border:1px solid var(--border);border-radius:6px;font-size:0.76rem;">
+                ${escapeHtml(formatFileName(todayCompact(), t.name, nextVer, t.ext))}
+              </div>
+            </div>
+            <div class="form-group full">
+              <label for="revNote">Catatan Revisi / Feedback Pembimbing</label>
+              <textarea id="revNote" placeholder="Contoh: Perbaikan grafik tren dan penambahan tabel ringkasan sesuai arahan pembimbing."></textarea>
+            </div>
+          </div>
+        </div>
+      `,
+      footerHtml: `
+        <button class="btn btn-outline" onclick="closeModal()">Tutup</button>
+        <button class="btn btn-primary" id="btnAddRevision">+ Simpan Revisi v${nextVer}</button>
+      `
+    });
+
+    const revDateInput = document.getElementById("revDate");
+    revDateInput.addEventListener("input", () => {
+      document.getElementById("revFilePreview").textContent = formatFileName(revDateInput.value, t.name, nextVer, t.ext);
+    });
+
+    document.getElementById("btnAddRevision").onclick = () => {
+      const note = document.getElementById("revNote").value.trim();
+      if (!note) {
+        showToast("Catatan revisi wajib diisi.", "warning");
+        return;
+      }
+      const dStr = revDateInput.value.trim() || todayCompact();
+      const fileName = formatFileName(dStr, t.name, nextVer, t.ext);
+      const now = new Date();
+      const ts = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")} ${nowTimeLabel()}`;
+      t.version = nextVer;
+      t.fileDate = dStr;
+      t.revisions.push({ version: nextVer, timestamp: ts, fileName, note });
+      saveState();
+      renderAll();
+      openRevisionModal(id);
+      showToast(`Revisi v${nextVer} berhasil ditambahkan!`);
+    };
+  };
+
+  function exportTasksCsv() {
+    const header = ["ID", "Nama Tugas", "Deskripsi", "Kategori", "Minggu", "Tenggat", "Prioritas", "Status", "File Aktif", "PIC", "Catatan"];
+    const rows = state.tasks.map(t => [
+      t.id, t.name, t.desc, t.category, t.week, t.dueDate, t.priority, t.status,
+      formatFileName(t.fileDate, t.name, t.version, t.ext), t.pic, t.notes
+    ]);
+    const csv = "\uFEFF" + [header, ...rows].map(r => r.map(csvCell).join(",")).join("\r\n");
+    downloadFile(csv, `Work_Tracker_PKL_${todayCompact()}.csv`, "text/csv;charset=utf-8");
+    showToast("CSV Work Tracker berhasil diunduh.");
+  }
+
+  document.getElementById("btnAddTask").onclick = () => openTaskModal(null);
+  document.getElementById("btnExportTasksCsv").onclick = exportTasksCsv;
+  ["taskSearch", "taskFilterStatus", "taskFilterPriority", "taskFilterWeek", "taskFilterCat"].forEach(id => {
+    document.getElementById(id).addEventListener("input", renderTasks);
+    document.getElementById(id).addEventListener("change", renderTasks);
+  });
+
+  /* ========== RENDER LOGBOOK ========== */
+  function renderLogbook() {
+    const fWeek = document.getElementById("logFilterWeek").value;
+    const filtered = state.logbook
+      .filter(l => fWeek === "ALL" || mapDateToWeek(l.date) === fWeek)
+      .sort((a, b) => b.date.localeCompare(a.date) || b.start.localeCompare(a.start));
+
+    const days = new Set(filtered.map(l => l.date)).size;
+    const hours = filtered.reduce((acc, l) => acc + (Number(l.duration) || 0), 0);
+    document.getElementById("logSummaryDays").textContent = `${days} Hari Terisi`;
+    document.getElementById("logSummaryHours").textContent = `${hours.toFixed(1).replace(/\.0$/, "")} Jam`;
+
+    const tbody = document.getElementById("logTableBody");
+    const mobile = document.getElementById("logMobileCards");
+
+    if (!filtered.length) {
+      tbody.innerHTML = `<tr><td colspan="7" class="empty-state">Belum ada entri logbook pada minggu ini.</td></tr>`;
+      mobile.innerHTML = `<div class="empty-state">Belum ada entri logbook pada minggu ini.</div>`;
+      return;
+    }
+
+    const taskMap = {};
+    state.tasks.forEach(t => { taskMap[t.id] = `${t.id} — ${t.name}`; });
+
+    tbody.innerHTML = filtered.map(l => `
+      <tr>
+        <td style="white-space:nowrap;">
+          <strong>${formatDateId(l.date)}</strong><br>
+          <span style="font-size:0.75rem;color:var(--text-soft);">${getDayNameId(l.date)} • ${mapDateToWeek(l.date)}</span>
+        </td>
+        <td style="white-space:nowrap;">
+          ${escapeHtml(l.start)}–${escapeHtml(l.end)}<br>
+          <span class="badge badge-cyan">${l.duration} jam</span>
+        </td>
+        <td><span class="badge badge-slate">${escapeHtml(l.type)}</span></td>
+        <td>
+          <div>${escapeHtml(l.desc)}</div>
+          ${l.output ? `<div style="font-size:0.78rem;color:var(--teal-text);margin-top:3px;"><strong>Output:</strong> ${escapeHtml(l.output)}</div>` : ""}
+          ${l.issue ? `<div style="font-size:0.78rem;color:var(--text-soft);margin-top:2px;"><strong>Kendala:</strong> ${escapeHtml(l.issue)}</div>` : ""}
+        </td>
+        <td style="font-size:0.78rem;">${l.taskId ? escapeHtml(taskMap[l.taskId] || l.taskId) : "-"}</td>
+        <td><span class="badge ${l.signoff === "Disetujui" ? "badge-emerald" : l.signoff === "Menunggu" ? "badge-amber" : "badge-slate"}">${escapeHtml(l.signoff)}</span></td>
+        <td class="no-print" style="white-space:nowrap;">
+          <button class="btn btn-ghost btn-sm" onclick="openLogModal('${escapeHtml(l.id)}')">Edit</button>
+          <button class="btn btn-ghost btn-sm" style="color:var(--rose);" onclick="deleteLog('${escapeHtml(l.id)}')">Hapus</button>
+        </td>
+      </tr>
+    `).join("");
+
+    mobile.innerHTML = filtered.map(l => `
+      <div class="item-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <strong>${formatDateId(l.date)} (${getDayNameId(l.date)})</strong>
+          <span class="badge badge-cyan">${mapDateToWeek(l.date)} • ${l.duration} jam</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <span class="badge badge-slate">${escapeHtml(l.start)}–${escapeHtml(l.end)}</span>
+          <span class="badge badge-slate">${escapeHtml(l.type)}</span>
+          <span class="badge ${l.signoff === "Disetujui" ? "badge-emerald" : l.signoff === "Menunggu" ? "badge-amber" : "badge-slate"}">Paraf: ${escapeHtml(l.signoff)}</span>
+        </div>
+        <div style="font-size:0.86rem;">${escapeHtml(l.desc)}</div>
+        ${l.output ? `<div style="font-size:0.8rem;color:var(--teal-text);"><strong>Output:</strong> ${escapeHtml(l.output)}</div>` : ""}
+        ${l.issue ? `<div style="font-size:0.8rem;color:var(--text-soft);"><strong>Kendala:</strong> ${escapeHtml(l.issue)}</div>` : ""}
+        <div style="display:flex;justify-content:flex-end;gap:6px;">
+          <button class="btn btn-outline btn-sm" onclick="openLogModal('${escapeHtml(l.id)}')">Edit</button>
+          <button class="btn btn-ghost btn-sm" style="color:var(--rose);" onclick="deleteLog('${escapeHtml(l.id)}')">Hapus</button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  window.openLogModal = function(id) {
+    const ex = id ? state.logbook.find(x => x.id === id) : null;
+    openModal({
+      title: ex ? "Edit Entri Logbook" : "Tambah Entri Logbook Harian",
+      bodyHtml: `
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="lgDate">Tanggal</label>
+            <input type="date" id="lgDate" value="${ex ? escapeHtml(ex.date) : "2027-01-04"}">
+          </div>
+          <div class="form-group">
+            <label for="lgType">Jenis Kegiatan</label>
+            <select id="lgType">
+              ${LOG_TYPES.map(tp => `<option value="${escapeHtml(tp)}" ${ex && ex.type === tp ? "selected" : ""}>${escapeHtml(tp)}</option>`).join("")}
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="lgStart">Jam Mulai</label>
+            <input type="time" id="lgStart" value="${ex ? escapeHtml(ex.start) : "08:00"}">
+          </div>
+          <div class="form-group">
+            <label for="lgEnd">Jam Selesai</label>
+            <input type="time" id="lgEnd" value="${ex ? escapeHtml(ex.end) : "16:30"}">
+          </div>
+          <div class="form-group full">
+            <label for="lgDesc">Deskripsi Aktivitas</label>
+            <textarea id="lgDesc" placeholder="Tuliskan aktivitas yang dilakukan...">${ex ? escapeHtml(ex.desc) : ""}</textarea>
+          </div>
+          <div class="form-group full">
+            <label for="lgOutput">Hasil / Output</label>
+            <input type="text" id="lgOutput" value="${ex ? escapeHtml(ex.output) : ""}" placeholder="Output konkret hari ini...">
+          </div>
+          <div class="form-group full">
+            <label for="lgIssue">Kendala & Tindak Lanjut</label>
+            <input type="text" id="lgIssue" value="${ex ? escapeHtml(ex.issue) : ""}" placeholder="Kendala bila ada...">
+          </div>
+          <div class="form-group">
+            <label for="lgTask">Tugas Terkait (Work Tracker)</label>
+            <select id="lgTask">
+              <option value="">(Tidak ada)</option>
+              ${state.tasks.map(t => `<option value="${escapeHtml(t.id)}" ${ex && ex.taskId === t.id ? "selected" : ""}>${escapeHtml(t.id)} — ${escapeHtml(t.name)}</option>`).join("")}
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="lgSign">Status Paraf Pembimbing</label>
+            <select id="lgSign">
+              ${["Belum", "Menunggu", "Disetujui"].map(s => `<option value="${s}" ${ex && ex.signoff === s ? "selected" : ""}>${s}</option>`).join("")}
+            </select>
+          </div>
+        </div>
+      `,
+      footerHtml: `
+        <button class="btn btn-outline" onclick="closeModal()">Batal</button>
+        <button class="btn btn-primary" id="btnSaveLog">Simpan Entri</button>
+      `
+    });
+    document.getElementById("btnSaveLog").onclick = () => {
+      const date = document.getElementById("lgDate").value;
+      const start = document.getElementById("lgStart").value;
+      const end = document.getElementById("lgEnd").value;
+      const desc = document.getElementById("lgDesc").value.trim();
+      if (!date || !desc) {
+        showToast("Tanggal dan deskripsi aktivitas wajib diisi.", "warning");
+        return;
+      }
+      const duration = calcDurationHours(start, end);
+      const data = {
+        date,
+        start,
+        end,
+        duration,
+        type: document.getElementById("lgType").value,
+        desc,
+        output: document.getElementById("lgOutput").value.trim(),
+        issue: document.getElementById("lgIssue").value.trim(),
+        taskId: document.getElementById("lgTask").value,
+        signoff: document.getElementById("lgSign").value
+      };
+      if (ex) {
+        Object.assign(ex, data);
+        showToast("Entri logbook diperbarui.");
+      } else {
+        state.logbook.push({ id: uid("lg"), ...data });
+        showToast("Entri logbook ditambahkan.");
+      }
+      saveState();
+      closeModal();
+      renderAll();
+    };
+  };
+
+  window.deleteLog = function(id) {
+    openConfirm({
+      title: "Hapus Entri Logbook",
+      message: "Yakin ingin menghapus entri aktivitas harian ini?",
+      confirmText: "Hapus",
+      onConfirm: () => {
+        state.logbook = state.logbook.filter(l => l.id !== id);
+        saveState();
+        renderAll();
+        showToast("Entri logbook dihapus.");
+      }
+    });
+  };
+
+  function exportLogbookCsv(weekFilter) {
+    const entries = state.logbook
+      .filter(l => weekFilter === "ALL" || mapDateToWeek(l.date) === weekFilter)
+      .sort((a, b) => a.date.localeCompare(b.date) || a.start.localeCompare(b.start));
+
+    const header = ["Minggu", "Tanggal", "Hari", "Jam Mulai", "Jam Selesai", "Durasi (Jam)", "Jenis Kegiatan", "Deskripsi Aktivitas", "Hasil/Output", "Kendala & Tindak Lanjut", "Tugas Terkait", "Status Paraf"];
+    const rows = entries.map(l => [
+      mapDateToWeek(l.date), l.date, getDayNameId(l.date), l.start, l.end, l.duration,
+      l.type, l.desc, l.output, l.issue, l.taskId, l.signoff
+    ]);
+    const csv = "\uFEFF" + [header, ...rows].map(r => r.map(csvCell).join(",")).join("\r\n");
+    const label = weekFilter === "ALL" ? "SEMUA" : weekFilter;
+    downloadFile(csv, `Logbook_PKL_${label}_${todayCompact()}.csv`, "text/csv;charset=utf-8");
+    showToast(`CSV Logbook (${label}) berhasil diunduh.`);
+  }
+
+  document.getElementById("btnAddLog").onclick = () => openLogModal(null);
+  document.getElementById("logFilterWeek").addEventListener("change", renderLogbook);
+  document.getElementById("btnExportLogWeekCsv").onclick = () => exportLogbookCsv(document.getElementById("logFilterWeek").value);
+  document.getElementById("btnExportLogAllCsv").onclick = () => exportLogbookCsv("ALL");
+  document.getElementById("btnPrintLogbook").onclick = () => {
+    const w = document.getElementById("logFilterWeek").value;
+    const p = state.profile;
+    document.getElementById("printHeader").innerHTML = `
+      <h2 style="margin:0;">Logbook Harian PKL — ${w === "ALL" ? "Semua Minggu (M1–M8)" : w}</h2>
+      <div style="font-size:10pt;">${escapeHtml(p.name)} (${escapeHtml(p.nim)}) • ${escapeHtml(p.instansi)} • ${escapeHtml(p.periode)}</div>
+    `;
+    window.print();
+  };
+
+  /* ========== RENDER ROADMAP 8 MINGGU ========== */
+  function renderRoadmap() {
+    document.getElementById("roadmapWeekPills").innerHTML = WEEKS_META.map(w => `
+      <button class="week-pill ${roadmapActiveWeek === w.id ? "active" : ""}" onclick="selectRoadmapWeek('${w.id}')">
+        ${w.id}: ${w.range}
+      </button>
+    `).join("");
+
+    const meta = WEEKS_META.find(w => w.id === roadmapActiveWeek) || WEEKS_META[0];
+    const weekData = state.roadmap[meta.id] || { target: meta.defaultTarget, days: {} };
+    document.getElementById("roadmapWeekTitle").textContent = `Minggu ${meta.id.slice(1)} — ${meta.id}`;
+    document.getElementById("roadmapWeekDates").textContent = meta.range;
+    const targetInput = document.getElementById("roadmapTargetInput");
+    if (document.activeElement !== targetInput) {
+      targetInput.value = weekData.target || "";
+    }
+
+    const dates = getWeekDates(meta.start);
+    let wTotal = 0, wDone = 0;
+    dates.forEach(d => {
+      (weekData.days[d] || []).forEach(s => {
+        wTotal++;
+        if (s.done) wDone++;
+      });
+    });
+    document.getElementById("roadmapWeekProgress").textContent = `${wDone}/${wTotal} Blok Selesai`;
+
+    document.getElementById("roadmapDayTabs").innerHTML = dates.map((d, idx) => {
+      const slots = weekData.days[d] || [];
+      const doneCount = slots.filter(s => s.done).length;
+      return `
+        <button class="day-tab ${roadmapActiveDayIdx === idx ? "active" : ""}" onclick="selectRoadmapDay(${idx})">
+          <strong>${getDayNameId(d)}</strong>
+          <span>${formatDateId(d).replace(" 2027", "")} • ${doneCount}/${slots.length}</span>
+        </button>
+      `;
+    }).join("");
+
+    const activeDate = dates[roadmapActiveDayIdx] || dates[0];
+    document.getElementById("roadmapDayHeading").textContent = formatDateLongId(activeDate);
+    const slots = (weekData.days[activeDate] || []).slice().sort((a, b) => a.start.localeCompare(b.start));
+
+    const slotEl = document.getElementById("roadmapSlotList");
+    if (!slots.length) {
+      slotEl.innerHTML = `<div class="empty-state">Belum ada blok waktu untuk hari ini.</div>`;
+      return;
+    }
+    slotEl.innerHTML = slots.map(s => `
+      <div class="slot-item ${s.done ? "done" : ""}">
+        <input type="checkbox" ${s.done ? "checked" : ""} onchange="toggleSlotDone('${activeDate}', '${escapeHtml(s.id)}')" style="width:20px;height:20px;min-height:20px;margin-top:3px;accent-color:var(--teal);cursor:pointer;">
+        <span class="slot-time">${escapeHtml(s.start)}–${escapeHtml(s.end)}</span>
+        <div style="flex:1;min-width:0;">
+          <div style="font-weight:700;font-size:0.9rem;${s.done ? "text-decoration:line-through;color:var(--text-soft);" : ""}">${escapeHtml(s.title)}</div>
+          ${s.note ? `<div style="font-size:0.8rem;color:var(--text-soft);margin-top:2px;">${escapeHtml(s.note)}</div>` : ""}
+        </div>
+        <div style="display:flex;gap:4px;">
+          <button class="btn btn-ghost btn-sm" onclick="openSlotModal('${activeDate}', '${escapeHtml(s.id)}')">Edit</button>
+          <button class="btn btn-ghost btn-sm" style="color:var(--rose);" onclick="deleteSlot('${activeDate}', '${escapeHtml(s.id)}')">Hapus</button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  window.selectRoadmapWeek = function(wId) {
+    roadmapActiveWeek = wId;
+    roadmapActiveDayIdx = 0;
+    renderRoadmap();
+  };
+
+  window.selectRoadmapDay = function(idx) {
+    roadmapActiveDayIdx = idx;
+    renderRoadmap();
+  };
+
+  document.getElementById("roadmapTargetInput").addEventListener("input", (e) => {
+    if (!state.roadmap[roadmapActiveWeek]) return;
+    state.roadmap[roadmapActiveWeek].target = e.target.value;
+    saveState();
+  });
+
+  window.toggleSlotDone = function(dateStr, slotId) {
+    const arr = state.roadmap[roadmapActiveWeek].days[dateStr] || [];
+    const s = arr.find(x => x.id === slotId);
+    if (!s) return;
+    s.done = !s.done;
+    saveState();
+    renderAll();
+  };
+
+  window.openSlotModal = function(dateStr, slotId) {
+    const arr = state.roadmap[roadmapActiveWeek].days[dateStr] || [];
+    const ex = slotId ? arr.find(x => x.id === slotId) : null;
+    openModal({
+      title: ex ? "Edit Blok Waktu" : "Tambah Blok Waktu",
+      size: "modal-sm",
+      bodyHtml: `
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="slStart">Mulai</label>
+            <input type="time" id="slStart" value="${ex ? escapeHtml(ex.start) : "09:00"}">
+          </div>
+          <div class="form-group">
+            <label for="slEnd">Selesai</label>
+            <input type="time" id="slEnd" value="${ex ? escapeHtml(ex.end) : "10:00"}">
+          </div>
+          <div class="form-group full">
+            <label for="slTitle">Judul Aktivitas</label>
+            <input type="text" id="slTitle" value="${ex ? escapeHtml(ex.title) : ""}" placeholder="Contoh: Olah data klaim">
+          </div>
+          <div class="form-group full">
+            <label for="slNote">Catatan</label>
+            <textarea id="slNote" placeholder="Catatan singkat...">${ex ? escapeHtml(ex.note) : ""}</textarea>
+          </div>
+        </div>
+      `,
+      footerHtml: `
+        <button class="btn btn-outline" onclick="closeModal()">Batal</button>
+        <button class="btn btn-primary" id="btnSaveSlot">Simpan</button>
+      `
+    });
+    document.getElementById("btnSaveSlot").onclick = () => {
+      const title = document.getElementById("slTitle").value.trim();
+      if (!title) {
+        showToast("Judul blok waktu wajib diisi.", "warning");
+        return;
+      }
+      const data = {
+        start: document.getElementById("slStart").value,
+        end: document.getElementById("slEnd").value,
+        title,
+        note: document.getElementById("slNote").value.trim()
+      };
+      if (ex) {
+        Object.assign(ex, data);
+        showToast("Blok waktu diperbarui.");
+      } else {
+        if (!state.roadmap[roadmapActiveWeek].days[dateStr]) state.roadmap[roadmapActiveWeek].days[dateStr] = [];
+        state.roadmap[roadmapActiveWeek].days[dateStr].push({ id: uid("sl"), ...data, done: false });
+        showToast("Blok waktu ditambahkan.");
+      }
+      saveState();
+      closeModal();
+      renderAll();
+    };
+  };
+
+  window.deleteSlot = function(dateStr, slotId) {
+    state.roadmap[roadmapActiveWeek].days[dateStr] = (state.roadmap[roadmapActiveWeek].days[dateStr] || []).filter(x => x.id !== slotId);
+    saveState();
+    renderAll();
+    showToast("Blok waktu dihapus.");
+  };
+
+  document.getElementById("btnAddSlot").onclick = () => {
+    const meta = WEEKS_META.find(w => w.id === roadmapActiveWeek);
+    const activeDate = getWeekDates(meta.start)[roadmapActiveDayIdx];
+    openSlotModal(activeDate, null);
+  };
+
+  document.getElementById("btnApplyTemplateWeek").onclick = () => {
+    const meta = WEEKS_META.find(w => w.id === roadmapActiveWeek);
+    const dates = getWeekDates(meta.start);
+    const activeDate = dates[roadmapActiveDayIdx];
+    const sourceSlots = state.roadmap[roadmapActiveWeek].days[activeDate] || [];
+    openConfirm({
+      title: "Terapkan Template ke Seluruh Minggu",
+      message: `Salin ${sourceSlots.length} blok waktu dari ${formatDateLongId(activeDate)} ke hari Senin–Jumat di ${meta.id}?`,
+      confirmText: "Terapkan",
+      confirmClass: "btn-primary",
+      onConfirm: () => {
+        dates.forEach(d => {
+          if (d === activeDate) return;
+          state.roadmap[roadmapActiveWeek].days[d] = sourceSlots.map(s => ({
+            id: uid("sl"),
+            start: s.start,
+            end: s.end,
+            title: s.title,
+            note: s.note,
+            done: false
+          }));
+        });
+        saveState();
+        renderAll();
+        showToast(`Template berhasil diterapkan ke seluruh minggu ${meta.id}.`);
+      }
+    });
+  };
+
+  /* Master Render */
+  function renderAll() {
+    updateSaveIndicator();
+    renderDashboard();
+    renderChecklist();
+    renderTasks();
+    renderLogbook();
+    renderRoadmap();
+  }
+
+  /* Init */
+  initTheme();
+  renderAll();
+})();
+</script>
+</body>
+</html>
